@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emir Ata Yalçın</title>
+<meta name="description" content="Emir Ata Yalçın, game designer. Scroll to see a level get built, then play it and change its numbers.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eaylcn.com/">
+<meta property="og:title" content="Emir Ata Yalçın, game designer">
+<meta property="og:description" content="Emir Ata Yalçın, game designer. Scroll to see a level get built, then play it and change its numbers.">
+<meta property="og:image" content="https://www.eaylcn.com/assets/share.jpg">
+<meta property="og:image:alt" content="New York rooftops at sunset with a sign that says EMIR.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>if (/^#(wheres-my-car|dice-to-tiles)$/.test(location.hash)) location.replace(location.hash.slice(1) + '.html');</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <a href="#start">Emir Ata Yalçın</a>
+  <nav aria-label="Main">
+    <a href="#games">Games</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="stage" id="start" aria-label="A level built while you scroll">
+  <div class="pin">
+    <canvas id="view" aria-hidden="true"></canvas>
+
+    <div class="hero" data-from="-1" data-to="0.6">
+      <p class="who">Emir Ata Yalçın, game designer</p>
+      <h1>I design how games play.</h1>
+      <p class="intro">Scroll down and a small platformer level gets built in front of you, starting from plain grey boxes. At the end you can play it, and mess with my numbers if you want.</p>
+      <div class="go">
+        <button type="button" class="main" id="jump">Play the level</button>
+        <a class="plain" href="#games">See the games</a>
+      </div>
+    </div>
+
+    <article class="cap" data-from="0.95" data-to="2.6">
+      <h2>First, grey boxes.</h2>
+      <p>Five roofs and some gaps. I leave the art alone until running around in here is fun.</p>
+    </article>
+    <article class="cap" data-from="2.85" data-to="4.62">
+      <h2>How far can you jump?</h2>
+      <p><b id="f-up"></b> up and <b id="f-far"></b> across. The widest gap is <b id="f-gap"></b>, so you never need a perfect jump.</p>
+    </article>
+    <article class="cap" data-from="4.85" data-to="6.15">
+      <h2>Now make it harder.</h2>
+      <p>There’s steam you have to wait for or jump over, and a lift that’s never where you want it. If you mess up you lose a few seconds, that’s all.</p>
+    </article>
+    <article class="cap" data-from="6.4" data-to="8.2">
+      <h2>Then the art goes on.</h2>
+      <p>Same boxes, now with bricks and windows. Everything you can use was orange in the grey version, so it’s still orange here.</p>
+    </article>
+    <article class="cap" data-from="8.45" data-to="9.4">
+      <h2>And some light.</h2>
+      <p>The sun sets behind you and the sign turns on at the far end, so you can tell where to run.</p>
+    </article>
+    <article class="cap" id="turn" data-from="9.62" data-to="99">
+      <h2>Your turn.</h2>
+      <p>Get to the sign. If one of my numbers feels wrong, change it. You’ll see what it does right there in the level.</p>
+      <button type="button" class="main" id="play">Play</button>
+      <p class="keys">Arrow keys to run, space to jump</p>
+      <p class="wait" hidden>Loading the city, <span id="load">0</span>%</p>
+    </article>
+
+    <div class="labels" aria-hidden="true"></div>
+    <div class="tags" aria-hidden="true"></div>
+
+    <div class="hud" hidden>
+      <div class="score"><span id="s-balls">0 of 5 balls</span><span id="s-time">0.0 s</span></div>
+      <div class="tools">
+        <button type="button" id="peel" aria-pressed="false">Grey boxes</button>
+        <button type="button" id="tune" aria-expanded="true" aria-controls="panel">Numbers</button>
+        <button type="button" id="again">Restart</button>
+        <button type="button" id="stop">Stop</button>
+      </div>
+    </div>
+
+    <form class="panel" id="panel" hidden>
+      <div class="sets">
+        <div class="presets" role="group" aria-label="Other sets of numbers to try"></div>
+        <button type="button" id="reset" aria-label="Reset, go back to my numbers">Reset</button>
+      </div>
+      <div class="tabs" role="group" aria-label="Groups"></div>
+      <div class="rows"></div>
+      <div class="why" id="why">
+        <p id="w-what"></p>
+        <button type="button" id="w-ask" aria-expanded="false" aria-controls="w-why"></button>
+        <p id="w-why" hidden></p>
+      </div>
+      <p id="verdict" aria-live="polite"></p>
+    </form>
+
+    <div class="end" hidden role="status">
+      <h2>You made it.</h2>
+      <p id="result"></p>
+      <button type="button" class="main" id="replay">Play again</button>
+      <a class="plain" href="#decisions">How I picked the numbers</a>
+    </div>
+
+    <div class="pads" hidden>
+      <button type="button" data-key="left" aria-label="Run left"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+      <button type="button" data-key="right" aria-label="Run right"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <button type="button" data-key="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
+    </div>
+
+    <nav class="steps" aria-label="Build steps"></nav>
+  </div>
+</section>
+
+<details class="decisions" id="decisions">
+  <summary><h2>How I picked the numbers</h2><span id="d-more">Show</span></summary>
+  <p class="lead">Five questions I had to answer for this level, and what I went with. In the charts, orange is the version you play. They run on the same code as the level.</p>
+
+  <article>
+    <div>
+      <h3>How long should a jump last?</h3>
+      <p>All three jumps here go 3 m high. The slow one feels like the moon. The fast one is over before you can fix a bad jump.</p>
+      <p>I went with <b data-n="air"></b> and made falling faster than going up, because on the way down you’re mostly just waiting to land.</p>
+    </div>
+    <figure id="c-air"></figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>How wide can a gap be?</h3>
+      <p>I didn’t want any gap to need a perfect jump. The hardest one uses <b data-n="most"></b> of what you can reach, the others use less.</p>
+      <p>Jumping up to a higher roof costs you distance and dropping down gives you some back, so each gap is compared with the longest jump you could make right there.</p>
+    </div>
+    <figure id="c-gap"></figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>What if you press too late?</h3>
+      <p>People aim for the very edge, so a lot of presses come just after it. Without any help you simply fall, and it feels like the game ignored you.</p>
+      <p>With a 100 ms window about <b data-n="caught"></b> of those jumps work in this model. 200 ms would save another <b data-n="more"></b>, but by then you can see the character jumping off thin air.</p>
+    </div>
+    <figure id="c-late"></figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>How long should the steam stop?</h3>
+      <p>It takes <b data-n="cross"></b> to run through. With a half-second break the way is blocked <b data-n="blocked"></b> of the time, so you’d mostly stand there. With four seconds it’s open <b data-n="open"></b> of the time and you can run through without even noticing it.</p>
+      <p>I went with <b data-n="rest"></b>. Don’t want to wait? The steam is 2.4 m high and you can jump 3, so go over it.</p>
+    </div>
+    <figure id="c-steam"></figure>
+  </article>
+
+  <article class="wide">
+    <div>
+      <h3>In what order should it get hard?</h3>
+      <p>One new thing per roof. The lift is last because you have to time a jump on something that moves, so I kept the gaps around it small: <b data-n="easy"></b> of a full jump.</p>
+    </div>
+    <figure id="c-order" data-size="wide"></figure>
+    <ol>
+      <li>Jump over a gap</li>
+      <li>Jump up</li>
+      <li>Jump further</li>
+      <li>Wait for it, or jump over it</li>
+      <li>Wait, then jump off something that moves</li>
+    </ol>
+  </article>
+
+  <p class="lead last"><span>Think I got one wrong?</span> <button type="button" class="plain" id="retry">Change it and play</button> <button type="button" class="plain" id="d-close">Hide this part</button></p>
+</details>
+
+<section class="games" id="games">
+  <h2>Games</h2>
+  <p>Two of them are up. The third one is on the way.</p>
+  <ul>
+    <li><a class="card" href="wheres-my-car.html"><div class="lot film" role="img" aria-label="A player with a full shopping cart, alone in a huge car park, asking: Where’s my car?"><video src="assets/wmc/lost.mp4" data-first="assets/wmc/lost0.webp" poster="assets/wmc/lost.webp" muted playsinline preload="none"></video><span class="bubble">Where’s my car?</span></div><h3>Where’s My Car?</h3><p>An online party game for 4 to 8 players. Fill your cart, then try to remember where you parked. Made in Unreal Engine 5, coming to Steam.</p></a></li>
+    <li><a class="card" href="dice-to-tiles.html"><div class="lot film" role="img" aria-label="Two dice above twelve numbered tiles. Tiles 2, 4 and 6 light up, one is closed safely, and the next one hides a mine."><video src="assets/dice/card.mp4" poster="assets/dice/card.webp" muted playsinline preload="none"></video></div><h3>Dice to Tiles</h3><p>Roll two dice, close a tile, and stop before you hit a mine. You can play it here.</p></a></li>
+    <li><div class="lot"><i class="o" style="--l:12%;--w:16%;--h:56%"></i><i style="--l:36%;--w:24%;--h:34%"></i><i style="--l:66%;--w:34%;--h:22%"></i></div><h3>Third game</h3><p>Coming soon</p></li>
+  </ul>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a></p>
+  <p class="credit">City and character models: Downtown City MegaKit and Universal Animation Library by Quaternius, free to use under CC0.</p>
+</footer>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/decisions.js"></script>
+<script type="module" src="js/card.js"></script>
+</body>
+</html>

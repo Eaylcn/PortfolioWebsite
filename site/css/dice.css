@@ -1,0 +1,104 @@
+/* Dice to Tiles page. Uses style.css for type, buttons, header and footer. */
+.dt { --night: #0b0b22; --line: rgb(125 139 255 / .32); --gold: #ffd34d; --pale: #c9cdf2; }
+.dt .top { position: absolute; color: #fff; }
+.dt .top > a { opacity: 1; }
+.dt fieldset { margin: 0; padding: 0; border: 0; }
+.dt fieldset label { position: relative; cursor: pointer; }
+.dt fieldset input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.dt fieldset span { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 12px; font-weight: 700; }
+
+.play { display: grid; grid-template: "text table" auto "odds table" 1fr / minmax(0, 4fr) minmax(0, 7fr); gap: 26px clamp(28px, 5vw, 96px); min-height: max(600px, min(100svh, 940px)); padding: 76px var(--gutter) 32px; color: #fff; background: radial-gradient(90% 80% at 68% 34%, #35207a 0, #1a1450 38%, transparent 76%), var(--night); }
+.play :focus-visible { outline-color: var(--gold); }
+.intro-text { grid-area: text; }
+.dt h1 { margin: 0; font-family: "Exo 2", Archivo, sans-serif; font-size: clamp(42px, 5vw, 92px); font-weight: 900; line-height: .95; letter-spacing: -.03em; }
+.intro-text p { max-width: 31em; margin-top: .9em; font-size: clamp(16px, 1.25vw, 20px); }
+
+.table { grid-area: table; display: grid; grid-template-rows: auto minmax(270px, 1fr) auto auto; }
+.tally { display: flex; gap: 20px; }
+.tally ol { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tally li { padding: 6px 0 0; border-top: 3px solid rgb(125 139 255 / .3); }
+.tally li span { display: block; font-size: 14px; color: var(--pale); white-space: nowrap; }
+.tally b { font: 800 24px/1.2 "Exo 2", sans-serif; font-variant-numeric: tabular-nums; }
+.tally li.live { border-color: var(--gold); }
+.tally li.kept { border-color: #3dffa2; }
+.tally li.lost { border-color: #ff4d6d; }
+.tally li:not(.live, .kept, .lost) b { opacity: .45; }
+.tally p { flex: none; min-width: 84px; padding-top: 9px; font-size: 14px; color: var(--pale); }
+.tally p b { display: block; color: #fff; }
+.board { position: relative; margin: 8px 0 0; }
+.board canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#pads { position: absolute; inset: 0; z-index: 1; }
+#pads button { position: absolute; padding: 0; border: 0; border-radius: 20%; background: none; touch-action: manipulation; }
+#pads button:disabled { cursor: default; }
+.dt .say { min-height: 3em; max-width: 40em; margin: 0 auto; display: grid; place-items: center; text-align: center; text-wrap: balance; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; }
+.moves { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; }
+.moves fieldset { display: flex; align-items: center; margin-right: 12px; border-radius: 14px; background: rgb(125 139 255 / .16); }
+.moves legend { float: left; padding: 0 10px 0 16px; font-size: 16px; font-weight: 600; line-height: 44px; }
+.dt fieldset input:checked + span { background: #fff; color: var(--ink); }
+.dt fieldset input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.moves fieldset:disabled { opacity: .5; }
+.moves fieldset:disabled * { cursor: default; }
+.moves > button { min-width: 168px; min-height: 56px; border-radius: 28px; padding: 0 24px; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.moves .main { background: var(--gold); }
+.keep { border: 2px solid #fff; background: none; }
+.keep:hover { background: rgb(255 255 255 / .14); }
+.moves > [aria-disabled=true] { opacity: .38; cursor: default; transform: none; background-color: transparent; border: 2px solid #fff; color: #fff; }
+
+.odds { grid-area: odds; margin-top: clamp(0px, 3vh, 34px); }
+.odds h2 { margin-bottom: 6px; font-size: 19px; font-stretch: 100%; letter-spacing: -.01em; line-height: 1.3; }
+.odds dl { margin: 0; }
+.odds dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 7px 0 9px; font-size: 16px; }
+.odds dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.odds dl i { grid-column: 1 / -1; height: 6px; margin-top: 5px; border-radius: 3px; background: linear-gradient(#aeb8ff 0 0) 0 0 / var(--p) 100% no-repeat, rgb(125 139 255 / .24); }
+.odds .then { align-items: baseline; }
+.odds .then dd { font: 800 28px/1 "Exo 2", sans-serif; color: var(--gold); }
+#after { margin-top: 12px; }
+.odds .plain { margin-top: 4px; font-size: 16px; }
+
+.even { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px clamp(32px, 7vw, 130px); align-items: center; padding: clamp(72px, 9vw, 140px) var(--gutter); background: var(--paper); }
+.even h2, .from h2 { font-size: clamp(36px, 5vw, 72px); line-height: 1.02; }
+.even p { max-width: 33em; margin-top: 1.1em; font-size: clamp(17px, 1.4vw, 20px); }
+.even fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+.even legend { margin-bottom: 10px; padding: 0; font-size: 20px; font-weight: 700; }
+.even fieldset span { border-radius: 22px; padding: 0 18px; background: #e3e3de; }
+.dt .even fieldset input:checked + span { background: #2c2270; color: #fff; }
+.dt .even fieldset input:focus-visible + span { outline-color: var(--ink); }
+.chart { width: 100%; margin-top: 18px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart th, .chart td { padding: 5px 0; text-align: right; }
+.chart thead th { padding-bottom: 8px; vertical-align: bottom; font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--soft); }
+.chart th:first-child { width: 4.2em; padding-right: 18px; }
+.chart thead th:nth-child(2) { text-align: left; }
+.chart th:last-child, .chart td:last-child { width: 6.2em; }
+.chart .bar { display: flex; align-items: center; gap: 10px; }
+.chart .bar i { flex: none; width: calc((100% - 66px) * var(--p)); min-width: 2px; height: 20px; border-radius: 0 4px 4px 0; background: #5b48c9; }
+.even .note { margin-top: 14px; font-size: 16px; color: var(--soft); }
+
+.from { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px clamp(32px, 7vw, 130px); padding: 0 var(--gutter) clamp(72px, 9vw, 140px); background: var(--paper); }
+.from p { max-width: 36em; font-size: clamp(17px, 1.4vw, 20px); }
+
+@media (min-width: 901px) and (max-height: 760px) {
+  .play { padding-top: 64px; padding-bottom: 20px; gap: 14px clamp(28px, 5vw, 96px); }
+  .dt h1 { font-size: 54px; }
+  .intro-text p { margin-top: .6em; }
+  .odds dl div { padding: 4px 0 6px; }
+}
+@media (max-width: 900px) {
+  .play { grid-template: "text" auto "table" auto "odds" auto / minmax(0, 1fr); gap: 20px; min-height: 0; padding-top: 64px; }
+  .table { grid-template-rows: auto clamp(300px, 92vw, 520px) auto auto; }
+  .even, .from { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .dt .top > a { display: inline-flex; }
+  .dt h1 { font-size: 44px; }
+  .tally { gap: 10px; }
+  .tally li span { font-size: 13px; }
+  .tally b { font-size: 19px; }
+  .tally p { min-width: 52px; font-size: 13px; }
+  .tally ol { gap: 6px; }
+  .moves { flex-wrap: wrap; gap: 10px; }
+  .moves fieldset { order: 1; margin: 0; }
+  .moves > button { flex: 1 1 40%; min-width: 0; padding: 0 12px; }
+  .chart .bar i { width: calc((100% - 58px) * var(--p)); }
+  .chart th:first-child { width: 3.6em; padding-right: 12px; }
+  .chart th:last-child, .chart td:last-child { width: 4.6em; }
+}

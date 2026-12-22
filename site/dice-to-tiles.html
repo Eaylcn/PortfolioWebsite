@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dice to Tiles by Emir Ata Yalçın</title>
+<meta name="description" content="Dice to Tiles. Roll two dice, close a tile, and stop before you hit a mine. Play it here for points.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eaylcn.com/dice-to-tiles.html">
+<meta property="og:title" content="Dice to Tiles by Emir Ata Yalçın">
+<meta property="og:description" content="Dice to Tiles. Roll two dice, close a tile, and stop before you hit a mine. Play it here for points.">
+<meta property="og:image" content="https://www.eaylcn.com/assets/dice/share.jpg">
+<meta property="og:image:alt" content="Two dice above twelve numbered neon tiles.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Exo+2:wght@500..900&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dice.css">
+</head>
+<body class="dt">
+<header class="top">
+  <a href="index.html">Emir Ata Yalçın</a>
+  <nav aria-label="Main">
+    <a href="index.html#games">Games</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="play" id="play">
+  <div class="intro-text">
+    <h1>Dice to Tiles</h1>
+    <p>Roll two dice, then close a tile that matches one of them, or both added up. Every tile makes the round worth more. Hit a mine or roll something you can’t use, and you lose the round.</p>
+  </div>
+
+  <div class="table">
+    <div class="tally">
+      <ol id="rounds" aria-label="Rounds"></ol>
+      <p>Total <b id="total">0</b></p>
+    </div>
+    <div class="board" id="board"><div id="pads" role="group" aria-label="Tiles"></div></div>
+    <p class="say" id="say" role="status">Five rounds. Choose how many mines, then roll.</p>
+    <div class="moves">
+      <fieldset id="mines">
+        <legend>Mines</legend>
+        <label><input type="radio" name="mines" value="1"><span>1</span></label>
+        <label><input type="radio" name="mines" value="2" checked><span>2</span></label>
+        <label><input type="radio" name="mines" value="3"><span>3</span></label>
+      </fieldset>
+      <button type="button" class="keep" id="keep" aria-disabled="true">Keep</button>
+      <button type="button" class="main" id="roll">Roll</button>
+    </div>
+  </div>
+
+  <div class="odds">
+    <h2 id="odds-title">Your next roll</h2>
+    <dl id="odds"></dl>
+    <div id="after" hidden>
+      <h2>Rolls you can still use after it</h2>
+      <dl id="after-rows"></dl>
+    </div>
+    <button type="button" class="plain" id="sound" aria-pressed="false">Sound off</button>
+  </div>
+</section>
+
+<section class="even">
+  <div>
+    <h2>There’s no best way to play</h2>
+    <p>I set up the points so that no plan beats another. You can stop after one tile or go for all of them, close the low number or the high one. A round is worth 100 points on average whatever you do.</p>
+    <p>What you’re choosing is how wild it gets. With two mines, closing one tile and stopping gives you 120 points five times out of six. Go for six tiles and four out of five rounds end with nothing, but the ones that make it are worth around 540.</p>
+    <p>The mines are placed before your first roll and they don’t move. So no tile is safer than another, but closing the wrong one can leave you with rolls you can’t use.</p>
+  </div>
+  <div>
+    <fieldset id="chart-mines">
+      <legend>How far a round gets with</legend>
+      <label><input type="radio" name="chart" value="1"><span>1 mine</span></label>
+      <label><input type="radio" name="chart" value="2" checked><span>2 mines</span></label>
+      <label><input type="radio" name="chart" value="3"><span>3 mines</span></label>
+    </fieldset>
+    <table class="chart">
+      <thead><tr><th scope="col">Tiles closed</th><th scope="col">Rounds that get there</th><th scope="col">Points, on average</th></tr></thead>
+      <tbody id="chart"></tbody>
+    </table>
+    <p class="note">If you never stop early and always close the tile that leaves you the most usable rolls.</p>
+  </div>
+</section>
+
+<section class="from">
+  <h2>Where it comes from</h2>
+  <p>Dice to Tiles is a prototype I made in November 2026, with some help from AI tools. In the original you bet on every round. I didn’t want that on this site. Here it’s only points, there’s nothing to buy or win, and the odds are always on the screen.</p>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a> <a href="index.html#games">More games</a></p>
+</footer>
+<script type="module" src="js/dice.js"></script>
+</body>
+</html>

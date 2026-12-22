@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where’s My Car? by Emir Ata Yalçın</title>
+<meta name="description" content="Where’s My Car? An online party game for 4 to 8 players. Fill your cart, then try to remember where you parked.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eaylcn.com/wheres-my-car.html">
+<meta property="og:title" content="Where’s My Car? by Emir Ata Yalçın">
+<meta property="og:description" content="Where’s My Car? An online party game for 4 to 8 players. Fill your cart, then try to remember where you parked.">
+<meta property="og:image" content="https://www.eaylcn.com/assets/wmc/share.jpg">
+<meta property="og:image:alt" content="A player with a full shopping cart, alone in a huge car park.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Noto+Sans+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body class="gp">
+<header class="top">
+  <a href="index.html">Emir Ata Yalçın</a>
+  <nav aria-label="Main">
+    <a href="index.html#games">Games</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="rise" id="start" aria-label="The car park">
+  <div class="pin">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/wmc/t.webp">
+      <img id="first" src="assets/wmc/w.webp" alt="A player with a full shopping cart, standing in a car park and looking around.">
+    </picture>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="open" id="open">
+      <h1>Where’s My Car?</h1>
+      <p>You and your friends fill your carts in a supermarket. Then the doors open and nobody remembers where they parked.</p>
+      <div class="go">
+        <a class="main" href="#find">Find your car</a>
+        <a class="plain" href="#changes">What I changed and why</a>
+      </div>
+    </div>
+    <div class="count" id="count">
+      <h2>190 cars. One of them is yours.</h2>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div>
+    <h2>How a round goes</h2>
+    <p>Everyone gets a shopping list and two minutes in the same store. Every cart has something wrong with it: one pulls to the left, one shakes, one squeaks so everybody can hear you coming.</p>
+    <p>Then the doors open, and they stay open. Outside there’s a huge car park, and all you have is a receipt with a few hints on it. Every 40 seconds your car’s alarm goes off, and so does a stranger’s.</p>
+    <p>Once the groceries are in your trunk they’re safe and count double. Until then, every time you let go of the cart somebody can take it.</p>
+  </div>
+  <div class="receipt">
+    <h3>Where’s My Car?</h3>
+    <p class="mid">*** thank you for shopping ***</p>
+    <dl>
+      <div><dt>Players</dt><dd>4 to 8, online</dd></div>
+      <div><dt>A round</dt><dd>8 to 10 min</dd></div>
+      <div><dt>A match</dt><dd>3 rounds</dd></div>
+      <div><dt>Engine</dt><dd>Unreal 5, C++</dd></div>
+      <div><dt>Started</dt><dd>October 2026</dd></div>
+      <div><dt>Status</dt><dd>coming to Steam</dd></div>
+    </dl>
+    <dl>
+      <div><dt>Team</dt><dd>just me</dd></div>
+      <div><dt>Help from</dt><dd>AI tools, asset packs</dd></div>
+    </dl>
+    <dl class="sum">
+      <div><dt>Design decisions</dt><dd>all mine</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="clips" aria-label="Clips from the game">
+  <figure class="wide">
+    <video src="assets/wmc/race.mp4" poster="assets/wmc/race.webp" muted loop playsinline preload="none" aria-label="Three players race full carts down a supermarket aisle."></video>
+    <figcaption>First the shopping.</figcaption>
+  </figure>
+  <figure>
+    <video src="assets/wmc/slip.mp4" poster="assets/wmc/slip.webp" muted loop playsinline preload="none" aria-label="A player runs over a puddle, falls, and the cart rolls on without them."></video>
+    <figcaption>The cart doesn’t wait for you.</figcaption>
+  </figure>
+  <figure>
+    <video src="assets/wmc/crash.mp4" poster="assets/wmc/crash.webp" muted loop playsinline preload="none" aria-label="A player in a bunny hat pushes a cart into a parked car. Groceries fly out and the alarm goes off."></video>
+    <figcaption>Hit a parked car and everyone knows where you are.</figcaption>
+  </figure>
+</section>
+
+<section class="find" id="find">
+  <div class="side">
+    <h2>Can you find your car?</h2>
+    <p>This is the car park from above, with every car where the game parked it. At each signal two alarms go off, yours and a stranger’s. The circles show roughly where the sound came from. Pick a car to check its plate.</p>
+    <fieldset class="list">
+      <legend>How much of your list did you get?</legend>
+      <label><input type="radio" name="share" value="0"><span>All of it</span></label>
+      <label><input type="radio" name="share" value="1" checked><span>About half</span></label>
+      <label><input type="radio" name="share" value="2"><span>Not much</span></label>
+    </fieldset>
+    <div class="receipt small">
+      <p class="mid">You parked on</p>
+      <div class="hints">
+        <div id="h-color"><span>Color</span><b>?</b><i></i></div>
+        <div id="h-area"><span>Area</span><b>?</b><i></i></div>
+      </div>
+      <p class="mid" id="left" aria-live="polite"></p>
+    </div>
+    <div class="go">
+      <button type="button" class="main" id="signal">Next signal</button>
+      <button type="button" class="plain" id="other">New car</button>
+    </div>
+    <p class="say" id="say" role="status"></p>
+  </div>
+  <div class="map"><svg id="map" viewBox="0 0 900 900" tabindex="0" role="application" aria-label="Map of the car park. Arrow keys move between cars, Enter checks a plate."></svg></div>
+</section>
+
+<section class="changes" id="changes">
+  <h2>What I changed after playing it with friends</h2>
+  <p class="lead">I’ve done two playtests so far. These three changes came out of them.</p>
+
+  <article class="across">
+    <div>
+      <h3>Five floors became one big lot</h3>
+      <div>
+      <p>The car park used to go down as far as four floors underground. That wasn’t fair to whoever was parked at the bottom, and the car got a lot harder to find. Everyone was also spread over different floors, so you didn’t run into each other much.</p>
+      <p>After the first playtest I swapped it for one open lot, 90 by 90 metres, split into four coloured areas with a big sign in each. Now everybody’s searching in the same place. The store doesn’t close anymore either, so I wanted it to be easy to go back in and grab something extra.</p>
+      <p>The receipt had to change too. It used to tell you the floor, now it tells you the area. The old car park is still in there, the host can pick it in the lobby.</p>
+      </div>
+    </div>
+    <div class="two">
+      <figure><img src="assets/wmc/floors.webp" alt="The old underground car park, dark and full of pillars." loading="lazy"><figcaption>Before</figcaption></figure>
+      <figure><img src="assets/wmc/lot.webp" alt="The new open car park with coloured signs for its four areas." loading="lazy"><figcaption>Now</figcaption></figure>
+    </div>
+  </article>
+
+  <article>
+    <div>
+      <h3>Stealing went round in circles</h3>
+      <p>You could knock someone over and take their cart. Then they got up, knocked you over and took it back, and so on. A friend also said they’d put all that work into filling it and then somebody just took it.</p>
+      <p>Now whoever takes your cart can’t be knocked over for 6 seconds, so you can’t grab it straight back. And some of the groceries fall out when you get hit. It was a third of them at first, now it’s a fifth. The thief gets less, and you can pick up the rest.</p>
+    </div>
+    <figure>
+      <video src="assets/wmc/shove.mp4" poster="assets/wmc/shove.webp" muted loop playsinline preload="none" aria-label="A player pushes someone in a mouse costume over and runs off with their cart."></video>
+    </figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>It wasn’t clear what to do</h3>
+      <p>After the first playtest I added small tip cards at the side of the screen. After the second one I threw them out and put one big card in the middle: this is what you do now, and these are the keys.</p>
+      <p>You only get the full card in the first round, or when a round has something special in it. After that it’s one line.</p>
+    </div>
+    <figure><img src="assets/wmc/card.webp" alt="The game’s screen with a card in the middle that says Find your car, with four short steps, and the receipt in the top right corner." loading="lazy"></figure>
+  </article>
+
+  <details class="more">
+    <summary><h3>Smaller changes</h3><span>Show</span></summary>
+    <table>
+      <thead><tr><th scope="col"></th><th scope="col">Before</th><th scope="col">Now</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Loading the trunk</th><td>15 seconds, full cart or one apple</td><td>1.2 seconds per item</td></tr>
+        <tr><th scope="row">Bonus for returning the cart</th><td>load anything first</td><td>load half your list first</td></tr>
+        <tr><th scope="row">Car alarms</th><td>went off when you scraped past</td><td>need a real hit, and only one every 5 seconds per player</td></tr>
+        <tr><th scope="row">Crashing at full speed</th><td>you lose 55% of the cart</td><td>40%</td></tr>
+        <tr><th scope="row">Throwing groceries</th><td>you had to guess where they’d land</td><td>a dotted line shows you</td></tr>
+        <tr><th scope="row">Special rounds</th><td>seven kinds</td><td>two, the other five aren’t good enough yet</td></tr>
+      </tbody>
+    </table>
+  </details>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a> <a href="index.html#games">More games</a></p>
+  <div class="credit">
+    <p>The pictures and clips were captured in the game. The players in the clips are scripted.</p>
+    <p>Models: Cartoon City, Creative Characters, Cute Furniture, Fantasy and Food packs by ithappy studios. Winter forest by zavadskijdenis147. Food Pack - Low Poly Assets and Stylized Traffic Cones Variants from Fab. Cartoon food pack.</p>
+    <p>Store furniture: <a href="https://skfb.ly/pz9JF">Lowpoly Store/Supermarket Props</a> by AspectStudios and <a href="https://skfb.ly/pOzq8">[FREE] Store Props</a> by SimplePolygon, both under <a href="http://creativecommons.org/licenses/by/4.0/">CC Attribution</a>.</p>
+    <p>Icons by Kenney (CC0). Fonts in the game: Lilita One, Fredoka and Rubik (OFL). Made with Unreal Engine, a trademark of Epic Games, Inc.</p>
+  </div>
+</footer>
+<script type="module" src="js/gamepage.js"></script>
+<script type="module" src="js/find.js"></script>
+</body>
+</html>
