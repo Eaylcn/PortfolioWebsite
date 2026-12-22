@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hug a Thug! by Emir Ata Yalçın</title>
+<meta name="description" content="Hug a Thug! A co-op brawler about two grannies who hug criminals until they calm down. I was the Game Designer, in a team at FutureGames.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eaylcn.com/hug-a-thug.html">
+<meta property="og:title" content="Hug a Thug! by Emir Ata Yalçın">
+<meta property="og:description" content="A co-op brawler about two grannies who hug criminals until they calm down. I was the Game Designer, in a team at FutureGames.">
+<meta property="og:image" content="https://www.eaylcn.com/assets/hug/share.jpg">
+<meta property="og:image:alt" content="Two blocky grannies on a city street, one with a cane and one in a wheelchair, both with their arms open.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/hug.css">
+</head>
+<body class="gp hug">
+<header class="top">
+  <a href="index.html">Emir Ata Yalçın</a>
+  <nav aria-label="Main">
+    <a href="index.html#games">Games</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="menu" id="start">
+  <img src="assets/hug/menu.webp" width="1500" height="1534" alt="Two blocky grannies on a city street. One has a cane and big round glasses, the other sits in a wheelchair. Both have their arms open.">
+  <div class="title">
+    <h1>Hug a<br>Thug!</h1>
+    <p>Two grannies want their town back, so they hug every criminal in it until he calms down. A brawler for two players on one screen.</p>
+    <p class="role">I was the Game Designer, on gameplay and systems. We made it as a team at FutureGames, in two weeks.</p>
+    <div class="go">
+      <a class="main" href="#try">Try a hug</a>
+      <a class="plain" href="#turn">See the street turn</a>
+    </div>
+  </div>
+</section>
+
+<section class="clips" aria-label="A clip from the game">
+  <figure class="wide">
+    <video src="assets/hug/play.mp4" poster="assets/hug/play.webp" muted loop playsinline preload="none" aria-label="Both grannies move down a street. They hug a thug each, then calm a huge one together, and the one with the cane jumps on a roof to hug the last one."></video>
+  </figure>
+</section>
+
+<section class="about">
+  <div>
+    <h2>What I did</h2>
+    <p>Hugging people instead of hitting them was our producer’s idea. I worked on the gameplay around it: what the two grannies can do, the three kinds of thugs, and most of the numbers.</p>
+    <p>I also worked in Unity myself. I built the camera system for the street turns and fixed some of the movement code. I studied software engineering before this, which helped when the programmers and I had to work out what was possible.</p>
+    <p>It was my first game with a team. I wrote the design document, passed things between the artists and the programmers, and had the final say on a few of the gameplay decisions.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>My role</dt><dd>Game Designer</dd></div>
+    <div><dt>Made at</dt><dd>FutureGames, with a team</dd></div>
+    <div><dt>Time</dt><dd>2 weeks</dd></div>
+    <div><dt>Players</dt><dd>2, on one screen</dd></div>
+    <div><dt>Engine</dt><dd>Unity</dd></div>
+    <div><dt>Original idea</dt><dd>our producer</dd></div>
+  </dl>
+</section>
+
+<section class="pair" id="grannies">
+  <div class="head">
+    <h2>Each granny is missing something</h2>
+    <p>I wanted two people to help each other without a sign telling them to. So each granny can do something the other one can’t, and some thugs are a lot easier for one of them. You end up talking and splitting the work.</p>
+  </div>
+  <figure class="cane">
+    <video src="assets/hug/jump.mp4" poster="assets/hug/jump.webp" muted loop playsinline preload="none" aria-label="The granny with the cane jumps on a car roof and hugs the thug who was throwing bottles from it."></video>
+    <figcaption><b><span>With the cane</span></b>She can jump. The thugs with the bottles stand on cars and shop roofs, so they’re her job.</figcaption>
+  </figure>
+  <figure class="chair">
+    <video src="assets/hug/dash.mp4" poster="assets/hug/dash.webp" muted loop playsinline preload="none" aria-label="The granny in the wheelchair dashes at a thug and hugs him right away."></video>
+    <figcaption><b><span>In the wheelchair</span></b>She can’t get up there, but she’s faster and she can dash. If she dashes into someone, the hug starts by itself.</figcaption>
+  </figure>
+  <table class="versus">
+    <caption>From the final build</caption>
+    <thead><tr><th scope="col">Cane</th><td></td><th scope="col">Wheelchair</th></tr></thead>
+    <tbody>
+      <tr><td>8.5 m/s</td><th scope="row">Speed</th><td>12.5 m/s</td></tr>
+      <tr><td>jumps 2.5 m high</td><th scope="row">Only she can</th><td>dashes about 7 m, every 2 s</td></tr>
+      <tr><td>from 1.5 m away</td><th scope="row">Starts a hug</th><td>from 2.2 m away</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="turn" id="turn" aria-label="The street turn">
+  <div class="pin">
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/hug/t.webp">
+      <img src="assets/hug/w.webp" alt="Both grannies reach a street corner. The camera turns with them and the next street becomes the new way forward." loading="lazy">
+    </picture>
+    <canvas id="strip" aria-hidden="true"></canvas>
+    <div class="plan">
+      <svg id="map" viewBox="0 0 320 236" aria-hidden="true">
+        <path class="road" d="M0 141h176V0h54v195H0z"/>
+        <path class="line" d="M0 168h170M203 0v132"/>
+        <path class="walk" d="M180 145h46M180 153h46M180 161h46"/>
+        <g id="p-eye">
+          <path class="sight" d="M0 58L-40 -26H40z"/>
+          <path class="ahead" d="M26 0h26m-9 -9l10 9l-10 9"/>
+          <path class="cam" d="M-10 54h20v15h-20zM-5 54l-4 -9h18l-4 9z"/>
+        </g>
+        <circle id="p-chair" class="chair" r="8"/>
+        <circle id="p-cane" class="cane" r="8"/>
+      </svg>
+      <div class="says">
+        <div class="on">
+          <h2>The street turns a corner</h2>
+          <p>Most side-scrollers go one way until they end. Ours is set in a city, and I wanted it to feel like streets that lead into each other.</p>
+        </div>
+        <div>
+          <h2>The camera goes with them</h2>
+          <p>At the end of a street both grannies walk into the next one by themselves. Meanwhile the camera turns 90 degrees. It takes 1.6 seconds.</p>
+        </div>
+        <div>
+          <h2>And right is still right</h2>
+          <p>Then you get the controls back and keep walking right, like before. It’s still a side-scroller, you’re just on another street.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="after">
+  <p>This is the part I’m most proud of. I designed the turn and built the camera system for it in Unity. Our level designer then copied it to the other corners, so the finished game has four streets and three of these turns.</p>
+</section>
+
+<section class="try" id="try">
+  <div class="side">
+    <h2>Try a hug</h2>
+    <p>With two weeks I didn’t want a long list of enemies. I designed three, and each one asks for something else. Pick one and hug him, it works like it does in the game.</p>
+    <fieldset class="thugs">
+      <legend>Who needs a hug?</legend>
+      <label><input type="radio" name="thug" value="regular" checked><span><b>The regular one</b><em>walks up and hits you. With him you learn how to hug.</em></span></label>
+      <label><input type="radio" name="thug" value="thrower"><span><b>The bottle thrower</b><em>stands up high, so one of you has to jump.</em></span></label>
+      <label><input type="radio" name="thug" value="tough"><span><b>The tough guy</b><em>hits everything in front of him. He needs you both.</em></span></label>
+    </fieldset>
+    <fieldset class="list">
+      <legend>Who’s hugging?</legend>
+      <label><input type="radio" name="who" value="one" checked><span>One granny</span></label>
+      <label><input type="radio" name="who" value="both"><span>Both of them</span></label>
+    </fieldset>
+  </div>
+  <div class="stagebox">
+    <div class="hugbox" id="hugbox">
+      <img id="face" src="assets/hug/regular.webp" width="960" height="720" alt="" loading="lazy">
+      <div class="meter"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C4 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4.5A5.5 5.5 0 0 1 23 6.5C23 11 20 15 12 21z"/></svg><i><b id="bar"></b></i></div>
+      <svg class="poof" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C4 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4.5A5.5 5.5 0 0 1 23 6.5C23 11 20 15 12 21z"/></svg>
+    </div>
+    <button type="button" class="main" id="press">Hug</button>
+    <p class="say" id="told" role="status"></p>
+  </div>
+</section>
+
+<section class="changes">
+  <h2>Why the tough guy needs two</h2>
+  <p class="lead">One granny can calm the other two on her own. For him you both have to be in the same place at the same time.</p>
+  <div class="two">
+    <figure>
+      <video src="assets/hug/alone.mp4" poster="assets/hug/alone.webp" muted loop playsinline preload="none" aria-label="One granny hugs the huge thug alone. The heart bar stays empty and he throws her off."></video>
+      <figcaption>Alone, he shakes you off after 1.5 seconds.</figcaption>
+    </figure>
+    <figure>
+      <video src="assets/hug/both.mp4" poster="assets/hug/both.webp" muted loop playsinline preload="none" aria-label="Both grannies hug the huge thug from two sides. The heart bar fills up and he’s gone."></video>
+      <figcaption>Together it takes 4 seconds, less if you tap fast.</figcaption>
+    </figure>
+  </div>
+
+  <article>
+    <div>
+      <h3>Making a hug feel right</h3>
+      <p>When we tested the game, everyone asked for the same thing: they wanted to see that the hug was doing something. You’re standing very close to someone who wants to hit you, so you need to know if it’s working and how long you still have to hold on.</p>
+      <p>I solved it with indicators and screen shake. A bar fills up while you hug. The screen shakes a little with every tap, and a lot more when you get hit.</p>
+      <p>The rest was mostly numbers: how close you have to be, how long a hug takes, cooldowns, speed, health. I watched people play, and looked at whether they got it, whether it felt quick and what annoyed them. Then I changed the numbers and watched again.</p>
+      <p>I kept the buttons to a minimum too. You move, you hug, and each granny has one thing only she can do.</p>
+    </div>
+    <figure>
+      <video src="assets/hug/revive.mp4" poster="assets/hug/revive.webp" muted loop playsinline preload="none" aria-label="The granny with the cane faints. The other one dashes over, hugs a thug on the way, and then hugs her back up."></video>
+      <figcaption>A hug also gets your partner back on her feet.</figcaption>
+    </figure>
+  </article>
+
+  <details class="more">
+    <summary><h3>The numbers</h3><span>Show</span></summary>
+    <table class="nums">
+      <thead><tr><th scope="col"></th><th scope="col">Regular</th><th scope="col">Bottle thrower</th><th scope="col">Tough guy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Hug from one granny</th><td>1 second</td><td>1 second</td><td>doesn’t work</td></tr>
+        <tr><th scope="row">Hug from both</th><td>0.5 seconds</td><td>0.5 seconds</td><td>4 seconds</td></tr>
+        <tr><th scope="row">Each extra tap</th><td>10% of the bar</td><td>10% of the bar</td><td>5% of the bar</td></tr>
+        <tr><th scope="row">Damage, you have 10 health</th><td>2</td><td>3</td><td>5</td></tr>
+        <tr><th scope="row">Warning before he hits you</th><td>0.45 seconds</td><td>0.6 seconds, then the bottle is in the air for 0.95</td><td>1 second, and the area lights up</td></tr>
+        <tr><th scope="row">Speed</th><td>6 m/s</td><td>4 m/s</td><td>2.5 m/s</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <details class="more">
+    <summary><h3>Designed, but never built</h3><span>Show</span></summary>
+    <div class="text">
+      <p>We ran out of time for these two, so they only exist as ideas.</p>
+      <p><b>A boss.</b> A huge mafia boss at the end, in at least two phases. You get past his attacks together, start the hug at the same moment, and then both have to press the right buttons in time. After each phase more thugs come in, and you clear them before the next one. It’s built on the hug because I didn’t want to add a whole new system for one fight.</p>
+      <p><b>Slopes.</b> The wheelchair could go over them. The cane would slip and couldn’t jump there. It would have given the wheelchair more places that only she can get to.</p>
+    </div>
+  </details>
+  <details class="more">
+    <summary><h3>What I’d do differently</h3><span>Show</span></summary>
+    <div class="text">
+      <p>I’d decide earlier what matters most, and I’d talk to everyone more in the first days.</p>
+      <p>In the game itself I’d let players choose their granny, give each of them more ways to get around, and add accessibility settings. We kept the controls simple, but there are no settings for players who need something different.</p>
+    </div>
+  </details>
+</section>
+</main>
+
+<footer id="contact">
+  <h2>Contact</h2>
+  <p><a href="mailto:eaylcn@gmail.com">eaylcn@gmail.com</a> <a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a> <a href="index.html#games">More games</a></p>
+  <div class="credit">
+    <p>Hug a Thug! is a FutureGames student project made by a team. This page is about my part of it. The pictures and clips were captured in the game. The city is made with the POLYGON Palm City pack by Synty Studios.</p>
+  </div>
+</footer>
+<script type="module" src="js/hug.js"></script>
+</body>
+</html>
