@@ -12,7 +12,7 @@ const { clamp, lerp } = THREE.MathUtils;
 const outBack = t => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
 
 // Metre grid measured in world space, so boxes can stretch without smearing it.
-function gridMaterial(color, line, strength = 1, more = {}) {
+export function gridMaterial(color, line, strength = 1, more = {}) {
   const m = new THREE.MeshStandardMaterial({ color, roughness: 0.92, ...more });
   const u = { uGrid: { value: strength }, uLine: { value: new THREE.Color(line) } };
   m.userData.grid = u.uGrid;

@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dummy.css">
 <script>if (/^#(wheres-my-car|dice-to-tiles)$/.test(location.hash)) location.replace(location.hash.slice(1) + '.html');</script>
 <script type="importmap">
 { "imports": {
@@ -184,6 +185,111 @@
   <p class="lead last"><span>Think I got one wrong?</span> <button type="button" class="plain" id="retry">Change it and play</button> <button type="button" class="plain" id="d-close">Hide this part</button></p>
 </details>
 
+<section class="stage second" id="training-dummy" aria-label="A fight built while you scroll">
+  <div class="pin">
+    <div class="signs"></div>
+    <div class="pops" aria-hidden="true"></div>
+
+    <article class="cap" data-from="-1" data-to="1.25">
+      <h2>Next, something to hit.</h2>
+      <p>This dummy has <b>300</b> health and the sword does <b>30</b> damage. That’s ten hits, and every one of them feels the same.</p>
+    </article>
+    <article class="cap" data-from="1.4" data-to="2.4">
+      <h2>So I added some luck.</h2>
+      <p>One sword hit in five does double damage. It’s a small change, but now you’re waiting for the big number.</p>
+    </article>
+    <article class="cap" data-from="2.6" data-to="3.6">
+      <h2>Then armor.</h2>
+      <p>The same sword only does <b>12</b> now. Armor takes a share of every hit, so the sword still works here. It’s just slow.</p>
+    </article>
+    <article class="cap" data-from="3.8" data-to="5.15">
+      <h2>Now you need other weapons.</h2>
+      <p>The axe goes through more than half of the armor and a spell ignores it. So the last dummy gets a cloak that stops spells. No weapon is the best one against all three.</p>
+    </article>
+    <article class="cap plate" data-from="5.35" data-to="6.45">
+      <h2>Same roof, by day.</h2>
+      <p>A bucket and a shield mean armor, a cloak means spells won’t do much. You can see that before you hit anything.</p>
+    </article>
+    <article class="cap plate turn" data-from="6.65" data-to="99">
+      <h2>Your turn again.</h2>
+      <p>Pick a weapon and a dummy. Then change my numbers and see if every weapon is still good for something.</p>
+      <button type="button" class="main play">Play</button>
+      <p class="keys">Hold space to hit, 1 2 3 to change weapons</p>
+      <p class="wait">Loading the dummies</p>
+    </article>
+
+    <div class="hud" hidden>
+      <div class="tools">
+        <button type="button" class="peel" aria-pressed="false">Grey boxes</button>
+        <button type="button" class="stop">Stop</button>
+      </div>
+    </div>
+
+    <div class="ui" hidden>
+      <div class="sheet">
+        <div class="side">
+          <h2>Training Dummy</h2>
+          <p class="say">I wanted every weapon to be the best one against somebody. Change my numbers and see if that’s still true.</p>
+          <div class="odds">
+            <table><caption>Seconds to break it, on average</caption></table>
+            <p class="verdict" aria-live="polite"></p>
+          </div>
+          <div class="do">
+            <button type="button" class="main hit">Hit it</button>
+            <p class="hold">Hold it down, or hold space</p>
+          </div>
+        </div>
+        <form class="panel" aria-label="Numbers">
+          <button type="button" class="reset" aria-label="Reset, go back to my numbers">Reset</button>
+          <div class="rows"></div>
+          <div class="why">
+            <p class="what" id="y-what"></p>
+            <button type="button" class="ask" aria-expanded="false" aria-controls="y-because"></button>
+            <p class="because" id="y-because" hidden></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <nav class="steps" aria-label="Build steps"></nav>
+  </div>
+</section>
+
+<details class="decisions" id="dummy-decisions">
+  <summary><h2>How I picked these numbers</h2><span class="d-more">Show</span></summary>
+  <p class="lead">Three questions I had to answer for the dummies, and what I went with. The charts use my numbers, not the ones you changed.</p>
+
+  <article>
+    <div>
+      <h3>Why not just use the best weapon?</h3>
+      <p>Because there isn’t one. The sword is the fastest when nothing is in its way. The spell ignores armor, so it’s the fastest against the armored dummy. The cloaked one stops spells and also has a bit of armor, and that’s where the axe wins.</p>
+      <p>The axe is never the slowest one. That makes it a safe pick when you don’t know what’s coming.</p>
+    </div>
+    <figure id="c-best"></figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>Should armor subtract or divide?</h3>
+      <p>The simple way is to take a fixed amount off every hit. That hurts fast, weak weapons a lot and slow, strong ones only a little, so the sword would be useless against armor.</p>
+      <p>Here armor takes a share of every hit instead. <b>100</b> armor stops half of it, whichever weapon it is. If I want one weapon to be better against armor, I say so with its own number, like I did for the axe.</p>
+    </div>
+    <figure id="c-armor"></figure>
+  </article>
+
+  <article>
+    <div>
+      <h3>How much luck?</h3>
+      <p>These two swords do the same damage on average. Mine crits often, for double damage. The other one crits rarely, for five times the damage.</p>
+      <p>Mine breaks the plain dummy in 8 to 10 hits <b data-n="mine"></b> of the time. With the other one you need all 10 hits in <b data-n="slow"></b> of the fights, and in <b data-n="fast"></b> of them it’s over after 6 or fewer. You didn’t play any better, you were just lucky.</p>
+    </div>
+    <figure id="c-luck"></figure>
+  </article>
+
+  <p class="lead">This one is a small prototype I made for this site in December 2026, with help from AI tools. It’s only about the numbers, so the dummies don’t hit back.</p>
+  <p class="lead last"><button type="button" class="plain d-close">Hide this part</button></p>
+</details>
+
 <section class="games" id="games">
   <h2>Games</h2>
   <p>Two of them are up. The third one is on the way.</p>
@@ -208,10 +314,11 @@
 <footer id="contact">
   <h2>Contact</h2>
   <p><a href="mailto:eaylcn@gmail.com">eaylcn@gmail.com</a> <a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a> <a href="cv/emir-ata-yalcin-cv.pdf">CV (PDF)</a></p>
-  <p class="credit">City and character models: Downtown City MegaKit and Universal Animation Library by Quaternius, free to use under CC0.</p>
+  <p class="credit">City, character, dummy and weapon models: Downtown City MegaKit, Fantasy Props MegaKit and Universal Animation Library 1 and 2 by Quaternius, free to use under CC0.</p>
 </footer>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/decisions.js"></script>
+<script type="module" src="js/dummy/charts.js"></script>
 <script type="module" src="js/card.js"></script>
 </body>
 </html>

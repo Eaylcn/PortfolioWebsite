@@ -15,14 +15,16 @@ const IMAGES = [
   'RoofSlate_BaseColor', 'RoofSlate_Normal', 'Ornaments_BaseColor', 'Ornaments_Normal', 'Street_Decals', 'lit_interior_1', 'lit_interior_2',
 ];
 
+// The models are glTF binaries stored as text inside JSON: public artifact links serve JSON to every visitor, but not .glb.
+export const loadModel = name => fetch(`assets/${name}.json`)
+  .then(r => { if (!r.ok) throw new Error(`${name}.json ${r.status}`); return r.json(); })
+  .then(j => new GLTFLoader().parseAsync(Uint8Array.from(atob(j.glb), c => c.charCodeAt(0)).buffer, ''));
+
 export async function loadKit(renderer, onProgress) {
   let done = 0;
   const total = IMAGES.length + 2;
   const count = p => p.then(v => { onProgress(++done / total); return v; });
-  // The models are glTF binaries stored as text inside JSON: public artifact links serve JSON to every visitor, but not .glb.
-  const model = name => count(fetch(`assets/${name}.json`)
-    .then(r => { if (!r.ok) throw new Error(`${name}.json ${r.status}`); return r.json(); })
-    .then(j => new GLTFLoader().parseAsync(Uint8Array.from(atob(j.glb), c => c.charCodeAt(0)).buffer, '')));
+  const model = name => count(loadModel(name));
   const loader = new THREE.TextureLoader();
   const tex = {};
   const image = async name => {

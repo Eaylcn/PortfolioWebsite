@@ -32,7 +32,7 @@ button, a.plain { font: inherit; font-weight: 600; color: inherit; cursor: point
 .scrolled .top > a { opacity: 1; }
 .past .top { background: rgb(244 244 242 / .94); }
 
-.stage { position: relative; height: calc(var(--beat) * 10 + 100vh); }
+.stage { position: relative; height: calc(var(--beat) * var(--beats, 10) + 100vh); }
 .pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 #view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
 .ready #view { opacity: 1; }
@@ -69,8 +69,8 @@ h1 { margin-top: .22em; font-size: clamp(46px, 7vw, 132px); line-height: .94; fo
 .panel { position: absolute; right: var(--gutter); top: 116px; bottom: 16px; width: 316px; display: flex; flex-direction: column; padding: 14px 18px 12px; border-radius: 16px; background: var(--glass); }
 .sets { display: flex; align-items: center; gap: 10px; }
 .presets { flex: 1 1 auto; min-width: 0; }
-#reset { flex: none; min-height: 36px; padding: 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
-#reset:disabled { color: var(--soft); font-weight: 500; text-decoration: none; cursor: default; }
+#reset, .reset { flex: none; min-height: 36px; padding: 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+#reset:disabled, .reset:disabled { color: var(--soft); font-weight: 500; text-decoration: none; cursor: default; }
 .presets, .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .presets button, .tabs button { min-height: 36px; padding: 0 12px; border: 0; border-radius: 18px; background: rgb(23 24 26 / .09); font-size: 15px; }
 .presets button:hover, .tabs button:hover { background: rgb(23 24 26 / .18); }
@@ -88,15 +88,15 @@ h1 { margin-top: .22em; font-size: clamp(46px, 7vw, 132px); line-height: .94; fo
 .slide i { position: absolute; left: calc(12px + (100% - 24px) * var(--at) - 1.5px); top: 4px; width: 3px; height: 18px; border-radius: 1.5px; background: var(--ink); opacity: 0; } /* where my number is */
 .changed .slide i { opacity: 1; }
 .why { flex: none; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--ink); font-size: 15px; line-height: 1.38; min-height: 5.8em; }
-#w-ask { min-height: 32px; padding: 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+#w-ask, .ask { min-height: 32px; padding: 0; border: 0; background: none; font-size: 15px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 output { font-variant-numeric: tabular-nums; font-weight: 500; }
 input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; display: block; background: none; cursor: pointer; }
 input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgb(23 24 26 / .2); }
 input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: rgb(23 24 26 / .2); }
 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 7px; background: var(--orange); border: 0; }
 input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 7px; background: var(--orange); border: 0; }
-#verdict { flex: none; margin-top: 6px; font-size: 15px; line-height: 1.38; min-height: 2.76em; }
-#verdict.bad { font-weight: 700; }
+#verdict, .verdict { flex: none; margin-top: 6px; font-size: 15px; line-height: 1.38; min-height: 2.76em; }
+.verdict.bad, #verdict.bad { font-weight: 700; }
 
 .end { position: absolute; left: var(--gutter); top: 124px; max-width: min(400px, calc(100% - 2 * var(--gutter))); padding: 24px 26px; border-radius: 20px; background: var(--glass); }
 .end h2 { font-size: 36px; }
@@ -118,7 +118,7 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 
 .decisions > summary::-webkit-details-marker { display: none; }
 .decisions > summary h2 { font-size: clamp(26px, 2.7vw, 40px); line-height: 1.1; }
 .decisions[open] > summary h2 { font-size: clamp(36px, 5vw, 72px); }
-#d-more { min-width: 3em; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+#d-more, .d-more { min-width: 3em; font-size: clamp(17px, 1.4vw, 20px); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .decisions .lead { max-width: 38em; margin-top: 1.1em; font-size: clamp(17px, 1.4vw, 20px); }
 .decisions .lead .plain { min-height: 0; }
 .decisions .last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; max-width: none; }
@@ -195,7 +195,7 @@ footer a { display: inline-flex; align-items: center; min-height: 48px; }
 .flat .stage, .flat .pin { height: auto; position: static; }
 .flat .hero, .flat .cap { position: static; opacity: 1; padding: 40px var(--gutter); }
 .flat .hero { width: auto; max-width: 980px; padding-top: 90px; }
-.flat #turn, .flat .decisions article + .lead, .flat #view, .flat .steps, .flat .cap button, .flat .keys, .flat #jump { display: none; }
+.flat #turn, .flat .turn, .flat .signs, .flat .decisions article + .lead, .flat #view, .flat .steps, .flat .cap button, .flat .keys, .flat #jump { display: none; }
 
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .hero { width: auto; right: var(--gutter); top: 62px; bottom: auto; justify-content: flex-start; }

@@ -1,0 +1,117 @@
+/* The training dummies on the home page. Uses style.css for type, buttons, captions, the panel and the charts. */
+.second { --beats: 7; }
+.still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.second .cap { z-index: 2; }
+.second .steps, .second .hud { z-index: 3; }
+.second .play:disabled { opacity: .5; cursor: default; transform: none; }
+.second .steps button { flex: 1 1 auto; }
+.second .cap .wait { margin-top: 12px; font-size: 15px; }
+/* over the finished city the text needs something behind it */
+.second .plate { max-width: min(27rem, 100% - 2 * var(--gutter)); padding: 20px 22px 22px; border-radius: 16px; background: var(--glass); }
+.second .plate::before { display: none; }
+.second .plate h2 { font-size: clamp(30px, 3.1vw, 44px); }
+.second.on #view { cursor: pointer; }
+
+/* playing */
+.second .hud { top: 10px; justify-content: flex-end; pointer-events: none; }
+.second .tools { pointer-events: auto; }
+.ui { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.sheet { display: contents; }
+.side, .second .panel { pointer-events: auto; }
+.side { position: absolute; left: var(--gutter); top: 62px; bottom: 16px; width: 346px; height: fit-content; max-height: calc(100% - 78px); margin: auto 0; padding: 22px 20px 18px; border-radius: 16px; background: var(--glass); overflow-y: auto; }
+.side h2 { font-size: 38px; line-height: .98; }
+.say { margin-top: 12px; font-size: 16px; line-height: 1.42; }
+.odds { margin-top: 16px; }
+.odds table { table-layout: fixed; border-spacing: 4px; border-collapse: separate; margin: 0 -4px; width: calc(100% + 8px); }
+.odds caption { padding: 0 4px 6px; text-align: left; font-size: 15px; color: var(--soft); }
+.odds th, .odds td { padding: 0; }
+.odds td:first-child, .odds thead td { width: 88px; }
+.odds button { position: relative; width: 100%; min-height: 44px; padding: 0; border: 0; border-radius: 9px; background: none; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.odds thead button { min-height: 36px; }
+.odds tbody th button { padding-left: 4px; text-align: left; }
+.odds th button[aria-pressed=true] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; }
+.odds th button.changed::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 5px; border-radius: 50%; background: var(--ink); vertical-align: .12em; }
+.odds td button { background: rgb(23 24 26 / .07); font-weight: 500; }
+.odds td button.best { background: var(--orange); font-weight: 700; }
+.odds button:hover { background: rgb(23 24 26 / .16); }
+.odds td button.best:hover { background: #ff7a3d; }
+.odds td button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink); }
+.second .verdict { margin: 10px 0 0; min-height: 2.76em; }
+.do { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+.hit { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hit.down { transform: scale(.94); }
+.hold { font-size: 15px; }
+
+.second .panel { top: 62px; bottom: 16px; margin: auto 0; height: fit-content; max-height: calc(100% - 78px); }
+.second .rows { margin-top: 0; }
+.second .rows h3 { margin: 0 10px 2px; color: var(--ink); font-size: 20px; font-weight: 700; font-stretch: 112%; letter-spacing: -.01em; }
+.second .rows section + section { margin-top: 14px; }
+.second .reset { position: absolute; right: 18px; top: 8px; z-index: 1; }
+.second .why { min-height: 7.6em; }
+
+/* the signs over the dummies, and the numbers that jump off them */
+.signs, .pops { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.sign { position: absolute; left: 0; top: 0; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 104px; padding: 5px 8px 7px; border: 0; border-radius: 9px; background: var(--ink); color: #fff; text-align: left; font-size: 15px; line-height: 1.3; opacity: .82; transition: opacity .2s; will-change: transform; }
+.on .sign { pointer-events: auto; }
+.sign:hover { opacity: 1; }
+.sign.on { width: 288px; padding: 9px 13px 9px; border-radius: 12px; opacity: 1; z-index: 2; cursor: default; }
+.signs .sign.away { opacity: 0; pointer-events: none; }
+.sign b { font-weight: 600; }
+.sign em { font-style: normal; font-weight: 500; font-variant-numeric: tabular-nums; }
+.sign small { grid-column: 1 / -1; min-height: 1.35em; margin-top: 5px; font-size: 15px; line-height: 1.35; }
+.sign small:empty { display: none; }
+.sign.on b, .sign.on em { font-size: 17px; }
+.bar { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 4px; border-radius: 4px; background: rgb(255 255 255 / .22); overflow: hidden; }
+.sign.on .bar { height: 14px; }
+.bar i { position: absolute; top: 0; bottom: 0; }
+.bar .left { left: 0; width: var(--shown, var(--hp)); background: #fff; }
+.bar .next { left: calc(var(--hp) - var(--next)); width: var(--next); background: var(--orange); }
+.bar .lucky { left: calc(var(--hp) - var(--lucky)); width: var(--lucky); background: #ffbd9a; }
+.pop { position: absolute; left: 0; top: 0; color: #fff; font-size: 30px; font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -.03em; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; will-change: transform; }
+.pop.lucky { color: var(--orange); font-size: 50px; -webkit-text-stroke-width: 9px; }
+
+/* charts */
+.group + .group { margin-top: 24px; }
+.group h4 { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.group .meter { grid-template-columns: 4em minmax(0, 1fr) 4.8em; padding: 4px 0; }
+.group .track { background: none; }
+.group .track .other { background: var(--other); }
+.group.loss .track { background: #f8d5c4; }
+.decisions article .note-line { max-width: none; margin-top: 16px; font-size: 15px; color: var(--soft); }
+.cols { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; height: 178px; }
+.cols div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-height: 0; }
+.cols div > i { flex: 0 1 auto; width: 100%; max-width: 40px; min-height: 0; border-radius: 4px 4px 0 0; background: var(--other); }
+.cols.mine div > i { background: var(--mark); }
+.cols span { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.decisions .cols b { width: calc(100% + 4px); padding-top: 4px; border-top: 1.5px solid var(--ink); text-align: center; font-size: 15px; font-weight: 400; }
+
+@media (min-width: 1100px) and (max-height: 800px) {
+  .side { padding: 14px 18px 12px; }
+  .side h2 { font-size: 32px; }
+  .say { margin-top: 8px; font-size: 15px; }
+  .odds { margin-top: 10px; }
+  .odds button { min-height: 38px; }
+}
+/* Smaller screens: the fight on top, the table and the sliders in a sheet below it. */
+@media (max-width: 1099px) {
+  .ui { display: flex; flex-direction: column; justify-content: flex-end; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; height: 52%; padding: 18px var(--gutter) 24px; border-radius: 18px 18px 0 0; background: var(--paper); overflow-y: auto; pointer-events: auto; }
+  .side, .second .panel { position: static; width: auto; height: auto; max-height: none; margin: 0; padding: 0; background: none; overflow: visible; }
+  .second .panel { position: relative; inset: auto; align-self: start; }
+  .second .reset { right: 0; top: -6px; }
+  .second .rows { overflow: visible; margin: 0; }
+  .second .row, .second .rows h3 { padding-left: 0; padding-right: 0; margin-left: 0; margin-right: 0; }
+  .second .row.on { background: none; }
+  .second .do { position: absolute; right: var(--gutter); bottom: calc(52% + 14px); margin: 0; }
+  .hold { display: none; }
+}
+@media (max-width: 700px) {
+  .sheet { display: block; padding-top: 14px; }
+  .side h2, .say { display: none; }
+  .odds { margin: 0; }
+  .second .panel { margin-top: 18px; }
+  .second .rows h3, .second .rows section:not(.on) { display: block; }
+  .second .why { min-height: 6em; }
+  .sign.on { width: 284px; }
+}
+@media (max-height: 560px) { .second .why { display: block; } .second .panel { top: 62px; } }

@@ -4,9 +4,11 @@ import { buildWorld, seg, ease, ORANGE } from './world.js';
 import { loadKit } from './kit.js';
 import { Arc, Guides } from './guides.js';
 import { GROUPS, PARAMS, PRESETS } from './tuning.js';
+import { createYard } from './dummy/yard.js';
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+const stage = document.querySelector('#start');
+const $ = s => stage.querySelector(s) || document.querySelector(s);
+const $$ = s => [...stage.querySelectorAll(s)];
 const { lerp, clamp, degToRad } = THREE.MathUtils;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -22,7 +24,6 @@ $('#f-up').textContent = m1(DEFAULTS.jump);
 $('#f-far').textContent = m1(reach(DEFAULTS));
 $('#f-gap').textContent = m1(Math.max(...GAPS.map(g => g.width)));
 
-const stage = $('.stage');
 const pin = $('.pin');
 const tuning = { ...DEFAULTS };
 
@@ -48,10 +49,12 @@ world.setPath(run.frames.filter((f, i) => i % 3 === 0).map(f => [f.x, f.y + 0.9]
 
 /* ---------- the city arrives while the first screen is already up ---------- */
 let ready = false;
+let dressed = false;
 loadKit(renderer, p => { $('#load').textContent = Math.round(p * 100); })
   .then(async kit => {
     world.dress(kit);
-    step(0);
+    dressed = true;
+    if (live === level) step(0);
     await renderer.compileAsync(scene, camera);
     ready = true;
     $('.wait').hidden = true;
@@ -91,6 +94,8 @@ const TALL = {
 };
 const FIELDS = ['x', 'y', 'yaw', 'pitch', 'd', 'f', 'sx', 'sy'];
 let tall = 0;
+let live = null; // which of the two playable things is using the canvas
+const both = [];
 function shot(T) {
   let i = KEYS.findIndex(k => k.t > T);
   if (i < 0) i = KEYS.length - 1;
@@ -106,13 +111,17 @@ function shot(T) {
 
 let W = 0;
 let H = 0;
+const screen = { W, H };
 function resize() {
-  W = pin.clientWidth;
-  H = pin.clientHeight;
+  const box = live?.pin || pin; // the canvas moves between the two pins
+  if (box.clientWidth === W && box.clientHeight === H) return;
+  W = screen.W = box.clientWidth;
+  H = screen.H = box.clientHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2));
   renderer.setSize(W, H, false);
   camera.aspect = W / H;
   tall = 1 - seg(W / H, 0.62, 1.35);
+  for (const s of both) s.stale = true;
 }
 new ResizeObserver(resize).observe(pin);
 resize();
@@ -197,8 +206,62 @@ const goTo = t => scrollTo({ top: stage.offsetTop + (t / END) * travel(), behavi
 function onScroll() {
   readScroll();
   document.body.classList.toggle('scrolled', target > 0.6);
-  document.body.classList.toggle('past', scrollY > stage.offsetTop + stage.offsetHeight - 60);
+  const under = s => scrollY > s.offsetTop - 60 && scrollY < s.offsetTop + s.offsetHeight - 60;
+  document.body.classList.toggle('past', !under(stage) && !under(yard.stage));
 }
+/* ---------- the fight further down shares the canvas and the roof ---------- */
+const view = $('#view');
+const yard = createYard({
+  stage: document.querySelector('#training-dummy'), renderer, scene, camera, world, view, screen, calm, touch,
+  hush() { // puts away what only the level uses
+    guides.clear();
+    heroArc.draw(DEFAULTS, 0, 0, 1, 0);
+    world.cubeRig.visible = false;
+    world.dots.count = 0;
+  },
+});
+const level = { pin, step: dt => step(dt), stop: () => stop(), enter() { readScroll(); T = target; }, leave() {} };
+both.push(level, yard);
+live = level;
+for (const s of both) { // a photo of each one stays behind while the canvas is in the other
+  s.still = document.createElement('canvas');
+  s.still.className = 'still';
+  s.stale = true;
+  s.pin.prepend(s.still);
+}
+function photo(s) {
+  s.enter(); // no half-finished scrolling in the picture
+  s.step(0);
+  s.still.width = W;
+  s.still.height = H;
+  s.still.getContext('2d').drawImage(view, 0, 0, W, H);
+  s.stale = false;
+}
+const seen = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); };
+function share(dt) {
+  const size = both.map(s => seen(s.pin));
+  const want = size[1] > size[0] ? yard : size[0] > size[1] ? level : live;
+  const other = want === yard ? level : yard;
+  const peek = Math.min(...size) > 0;
+  if (dressed && (T > 4 || yard.stage.getBoundingClientRect().top < innerHeight * 3)) yard.load();
+  if (want !== live) {
+    live.stop();
+    if (peek) photo(live);
+    live.leave();
+    want.pin.insertBefore(view, want.still.nextSibling);
+    live = want;
+    live.enter();
+  } else if (peek && (other.stale || (other === yard && other.ready !== other.was))) { // it comes into view for the first time
+    live.leave();
+    photo(other);
+    other.was = other.ready;
+    other.leave();
+    live.enter();
+  }
+  if (!size[both.indexOf(live)]) { live.stop(); return; }
+  live.step(dt);
+}
+
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 T = target;
@@ -450,8 +513,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
-  if (stage.getBoundingClientRect().bottom < 2) { stop(); return; }
-  step(dt);
+  share(dt);
 }
 
 function step(dt) {
@@ -590,6 +652,7 @@ document.body.classList.add('ready');
 requestAnimationFrame(frame);
 
 // Handy while designing: __stage.at(6.9) shows that moment of the timeline.
+window.__yard = yard;
 window.__stage = {
   at: (t, n = 1) => { goTo(t); readScroll(); T = target; opened = 0; for (let i = 0; i < n; i++) step(1 / 60); return { ...renderer.info.render }; },
   game, keys, start, step, tuning, explain, readTuning, setBare, get T() { return T; }, get ready() { return ready; },
