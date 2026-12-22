@@ -385,6 +385,27 @@ let born = 0;
 let opened = performance.now();
 let hudBalls = -1;
 
+/* A visitor can send their numbers from the end card. It only fills in an email, nothing is stored. */
+const MAIL = 'eaylcn@gmail.com';
+let letter = '';
+function writeLetter() {
+  const changed = PARAMS.filter(p => tuning[p.id] !== DEFAULTS[p.id]);
+  letter = [
+    'Hi Emir,', '',
+    changed.length ? 'I played your level with these numbers:' : 'I played your level with your numbers.',
+    ...changed.map(p => `${p.name}: ${p.show(tuning[p.id])} (yours is ${p.show(DEFAULTS[p.id])})`),
+    '', `My run: ${$('#result').textContent}`, '', 'What I think:', '',
+  ].join('\r\n');
+  $('#send').textContent = changed.length ? 'Send me your numbers' : 'Tell me what you think';
+  $('#send').href = `mailto:${MAIL}?subject=${encodeURIComponent('Your rooftop level')}&body=${encodeURIComponent(letter)}`;
+  $('.copy').hidden = true;
+  $('#copy').textContent = 'copy the text';
+}
+$('#send').addEventListener('click', () => { $('.copy').hidden = false; });
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(letter); $('#copy').textContent = 'copied'; } catch { $('#copy').textContent = 'couldn’t copy'; }
+};
+
 function playEvents() {
   for (const e of game.events) {
     if (e === 'jump') world.burst(game.x, game.y + 0.05, 7, 0xffffff, 2.2, 0.6);
@@ -395,6 +416,7 @@ function playEvents() {
     else if (e === 'goal') {
       world.burst(game.x, game.y + 1, 50, ORANGE, 7, 7);
       $('#result').textContent = `${game.clock.toFixed(1)} seconds, ${game.balls.size} of 5 balls${game.retries ? `, ${game.retries} ${game.retries === 1 ? 'retry' : 'retries'}` : ', no retries'}.`;
+      writeLetter();
       end.hidden = false;
       panel.hidden = true; // it comes back with the next run
       $('#tune').setAttribute('aria-expanded', false);
