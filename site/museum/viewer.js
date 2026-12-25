@@ -27,7 +27,7 @@ export function openRoom(act, build, texts, story, style = 0) {
   function told(q) { // while the page tells the story: text on the left or on top, the piece in the space that is left
     if (q.see === 'free') return { ...yours(), turn, tilt: tilt + 0.12 * openNow, apart: openNow };
     const w = room.clientWidth, h = room.clientHeight, e = w / h, slim = e < 1, f = q.see === 'apart' ? F.apart : F.whole, [x, y, hh, ww] = Array.isArray(q.see) ? q.see : [slim ? f.xNarrow : q.see === 'apart' ? f.x : f.middle ?? f.xNarrow, f.y, f.h, f.narrow];
-    const tall = slim ? Math.max((q.phone || hh) / 0.57, ww / e / 0.94) : Math.max(hh / 0.86, ww / e / (2 * Math.min(q.at, 1 - q.at) + 0.06)); return { tall, x: slim ? x + (q.aside || 0) : x - (q.at - 0.5) * tall * e, y: slim ? y + (q.under ? -0.1 : 0.165) * tall : y + 0.02 * tall, turn: (q.turn || 0), tilt: q.tilt ?? 0.06, apart: q.apart || 0 };
+    const tall = slim ? Math.max((q.phone || hh) / 0.57, ww / e / 0.94) : Math.max(hh / 0.86, ww / e / (q.clear ? 0.98 - q.clear : 2 * Math.min(q.at, 1 - q.at) + 0.06)), at = q.clear ? Math.max(q.at, q.clear + ww / (2 * tall * e)) : q.at; return { tall, x: slim ? x + (q.aside || 0) : x - (at - 0.5) * tall * e, y: slim ? y + (q.under ? -0.1 : 0.165) * tall : y + 0.02 * tall, turn: (q.turn || 0), tilt: q.tilt ?? 0.06, apart: q.apart || 0 };
   }
   function fit() { if (!awake) return; const dpr = Math.min(devicePixelRatio || 1, room.clientWidth < 700 ? 2 : 1.75); S.resize(Math.round(room.clientWidth * dpr), Math.round(room.clientHeight * dpr)); first = true; }
   const place = () => Math.min(last, Math.max(0, -act.getBoundingClientRect().top / room.clientHeight));

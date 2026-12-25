@@ -1,6 +1,6 @@
 // What the camera does while you scroll. Every object is pinned to the screen and each step takes one screen of scrolling.
 // see: 'whole', 'apart' or [x, y, height, width] of the area to show. at: where that spot sits on a wide screen (0 left, 1 right).
-// phone: height of the area on a phone, if it has to be different. aside: how far the piece moves over on a phone, to leave room for a shot. go: what to do there, one after the other. every: seconds between two of them. under: on a phone the text goes below the piece (the .say in museum.html needs the class under too). The last step is always the one you control yourself.
+// phone: height of the area on a phone, if it has to be different. aside: how far the piece moves over on a phone, to leave room for a shot. go: what to do there, one after the other. every: seconds between two of them. under: on a phone the text goes below the piece (the .say in museum.html needs the class under too). clear: on a wide screen everything left of this spot is kept free for the text, so the piece moves right and gets smaller if the window is narrow. The last step is always the one you control yourself.
 export const STORY = {
   machine: [
     { see: 'whole', at: 0.67, turn: -0.12 },
@@ -26,10 +26,10 @@ export const STORY = {
   ],
   // 2 stops it, 0 spins it, 1 turns it over. It keeps doing that until the next order, so each step gives one order only
   scythe: [
-    { see: 'whole', at: 0.64, turn: -0.24, go: [2], every: 1e9 },
+    { see: 'whole', at: 0.64, clear: 0.42, turn: -0.24, go: [2], every: 1e9 },
     { see: [0, -4.4, 5.6, 4.4], at: 0.7, turn: 0.2, tilt: 0.04, under: true, go: [2], every: 1e9 },
-    { see: [0, 0, 13, 12.4], at: 0.62, turn: -0.12, go: [0], every: 1e9 },
-    { see: [0.6, 0, 13.6, 12.4], at: 0.62, turn: -0.1, go: [1], every: 1e9 },
+    { see: [0, 0, 13, 12.4], at: 0.62, clear: 0.4, turn: -0.12, go: [0], every: 1e9 },
+    { see: [0.6, 0, 13.6, 12.4], at: 0.62, clear: 0.4, turn: -0.1, go: [1], every: 1e9 },
     { see: 'apart', at: 0.67, turn: 0.1, tilt: 0.14, apart: 1 },
     { see: 'free', go: [0], every: 1e9 },
   ],
