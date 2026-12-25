@@ -1,0 +1,119 @@
+/* Museum page. Uses style.css for type, header and footer. */
+:root[lang=tr] [data-l=en], :root:not([lang=tr]) [data-l=tr] { display: none !important; }
+.museum { background: #fff; }
+.museum .top { background: rgb(250 250 248 / .78); backdrop-filter: saturate(1.7) blur(18px); -webkit-backdrop-filter: saturate(1.7) blur(18px); padding-block: 4px; }
+.museum .top > a { opacity: 1; }
+.museum .top nav { align-items: center; gap: clamp(14px, 2vw, 28px); }
+.museum .top nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; }
+.museum .top .home { display: none; }
+#lang { min-height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: rgb(23 24 26 / .1); font-size: 15px; pointer-events: auto; position: relative; }
+#lang::after { content: ""; position: absolute; inset: -4px 0; }
+#lang:hover { background: rgb(23 24 26 / .2); }
+
+/* an object stays on screen while you scroll through its story */
+.act { position: relative; height: calc((var(--steps, 5) + .3) * 100vh); height: calc((var(--steps, 5) + .3) * 100svh); }
+.room { --say: #fff; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--page, #5b3f9f); color: var(--say); }
+.room[data-look=ink] { --say: #17141c; }
+.room[data-look=engraving] .say { text-shadow: 0 0 22px #25303b, 0 0 8px #25303b; }
+.room[data-look=engraving] .say button { text-shadow: none; }
+.room canvas, .still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.still { object-fit: cover; display: none; }
+.room canvas { opacity: 0; transition: opacity .5s; touch-action: auto; }
+.room.live canvas { opacity: 1; }
+.room.free canvas { touch-action: pan-y; cursor: grab; }
+.room.free canvas.over { cursor: pointer; }
+.room.free canvas.held { cursor: grabbing; }
+
+.say { position: absolute; left: var(--gutter); top: 0; bottom: 12vh; width: min(35vw, 640px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; pointer-events: none; opacity: 0; visibility: hidden; }
+.say:first-child, .say:first-of-type { opacity: 1; visibility: visible; }
+.say > * { pointer-events: auto; }
+.museum .say h1, .museum .say h2 { margin: 0; font-size: clamp(40px, 4.9vw, 92px); line-height: .98; font-stretch: 114%; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.museum .say h1, .museum .first h2 { font-size: clamp(52px, 7.6vw, 144px); line-height: .9; }
+.say p { max-width: 24em; margin-top: .9em; font-size: clamp(19px, 1.75vw, 28px); line-height: 1.35; font-weight: 600; }
+.try, .use { min-height: 48px; margin-top: 28px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--say); font-size: 17px; font-weight: 700; color: #17181a; }
+.room[data-look=ink] :is(.try, .use) { color: #fff; }
+.try:hover, .use:hover { opacity: .85; }
+.use[aria-pressed=true] { background: none; color: var(--say) !important; box-shadow: inset 0 0 0 2px var(--say); }
+.use[aria-pressed=true]::before { content: "✓ "; }
+.say.own { top: 64px; bottom: auto; width: auto; display: block; }
+.museum .own h2 { font-size: clamp(24px, 2.4vw, 40px); letter-spacing: -.025em; line-height: 1.05; }
+.own p { margin-top: 6px; font-size: 16px; }
+.reading .own { opacity: 0 !important; }
+
+.room button { cursor: pointer; }
+.bar { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0 12px; pointer-events: none; color: var(--ink); opacity: 0; visibility: hidden; translate: 0 24px; transition: opacity .35s, translate .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s; }
+.free .bar { opacity: 1; visibility: visible; translate: none; transition-delay: 0s; }
+.set { display: flex; gap: 2px; padding: 3px; border-radius: 25px; background: rgb(250 250 248 / .94); }
+.free .set { pointer-events: auto; }
+.set button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; font-size: 16px; white-space: nowrap; }
+.set button:hover { background: rgb(23 24 26 / .1); }
+.set button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.set button:disabled { color: #77797c; cursor: default; background: none; }
+.sorry { position: absolute; left: var(--gutter); bottom: 20px; padding: 8px 14px; border-radius: 20px; background: #fafaf8; color: var(--ink); font-size: 15px; font-weight: 600; }
+.museum .card { position: absolute; right: var(--gutter); top: 50%; translate: 0 -50%; width: min(360px, 38%); max-height: calc(100% - 190px); overflow: auto; padding: 22px 24px 14px; border-radius: 22px; background: rgb(250 250 248 / .96); color: var(--ink); animation: come .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes come { from { opacity: 0; transform: translateX(24px); } }
+.museum .card h3 { margin: 0 40px 6px 0; font-size: 26px; line-height: 1.1; font-stretch: 108%; letter-spacing: -.02em; text-wrap: balance; text-decoration: none; }
+.card h4 { margin: 14px 0 2px; font-size: 15px; }
+.museum .card p { max-width: none; margin-top: 0; font-size: 16px; line-height: 1.45; }
+.card .plain { min-height: 44px; margin-top: 6px; font-size: 16px; }
+.shut { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; font-size: 24px; line-height: 1; }
+.shut:hover { background: rgb(23 24 26 / .1); }
+
+.all h2 { font-size: clamp(40px, 6.4vw, 112px); line-height: .98; letter-spacing: -.04em; font-weight: 800; }
+.all > p { max-width: 31em; margin-top: 1em; font-size: clamp(18px, 1.6vw, 25px); line-height: 1.42; }
+
+.all { padding: clamp(80px, 11vw, 190px) var(--gutter); background: #fff; }
+.all details { border-top: 2px solid var(--ink); }
+.all details:first-of-type { margin-top: clamp(32px, 4.4vw, 72px); }
+.all details:last-of-type { border-bottom: 2px solid var(--ink); }
+.all summary { display: flex; justify-content: space-between; align-items: center; min-height: 76px; font-size: clamp(20px, 2vw, 32px); font-weight: 700; letter-spacing: -.02em; text-decoration: none; cursor: pointer; list-style: none; }
+.all summary::-webkit-details-marker { display: none; }
+.all summary::after { content: "+"; font-size: 1.4em; font-weight: 400; transition: rotate .3s; }
+.all [open] summary::after { rotate: 45deg; }
+.every { columns: 3 300px; column-gap: clamp(28px, 4vw, 64px); padding: 12px 0 28px; list-style: none; }
+.every li { break-inside: avoid; padding-bottom: 28px; }
+.every h4 { margin: 0; font-size: 19px; }
+.every p { font-size: 16px; line-height: 1.45; color: var(--soft); }
+.every .what { color: var(--ink); }
+.museum footer { position: relative; }
+
+/* no 3D on this device: pictures and texts, one below the other */
+.plainly { height: auto; }
+.plainly .room { position: static; height: auto; padding: 90px var(--gutter) 40px; display: grid; gap: 28px; }
+.plainly .say { position: static; opacity: 1 !important; visibility: visible !important; width: auto; }
+.plainly :is(.bar, .try, .own), .plainly .own { display: none; }
+.plainly .still { display: block; position: static; height: auto; border-radius: 16px; }
+
+@media (max-width: 700px) {
+  .museum .top > a { display: none; }
+  .museum .top nav { width: 100%; margin: 0; gap: 12px; overflow-x: auto; scrollbar-width: none; } .museum .top nav a { flex: none; } /* more pieces than fit: the bar scrolls sideways, the language stays */
+  .museum .top nav a { font-size: 15px; }
+  .museum .top .home { display: inline-flex; }
+  #lang { position: sticky; right: 0; flex: none; margin-left: auto; padding: 0 11px; font-size: 14px; background: #d3d2d8; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .say { top: 76px; bottom: auto; right: var(--gutter); width: auto; justify-content: flex-start; }
+  .say.under { top: auto; bottom: 7svh; }
+  .museum .say h1, .museum .say h2 { font-size: clamp(34px, 9.6vw, 88px); }
+  .museum .say h1, .museum .first h2 { font-size: clamp(50px, 14vw, 130px); }
+  .museum .own h2 { font-size: 26px; }
+  .say p { font-size: clamp(18px, 4.8vw, 30px); margin-top: .6em; }
+  .own p { font-size: 15px; }
+  .try, .use { margin-top: 18px; }
+  .bar { gap: 6px; bottom: 14px; padding: 0 8px; }
+  .set button { padding: 0 11px; font-size: 15px; }
+  .museum .card { left: 10px; right: 10px; top: auto; bottom: calc(var(--bar, 160px) + 10px); translate: none; width: auto; max-height: 44%; padding: 14px 18px 6px; }
+  @keyframes come { from { opacity: 0; transform: translateY(24px); } }
+  .museum .card p { font-size: 15px; } .card h4 { margin-top: 8px; } .museum .card h3 { font-size: 21px; } .card .plain { margin-top: 0; }
+}
+/* a phone on its side */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .say { top: 48px; bottom: 0; }
+  .museum .say h1, .museum .say h2 { font-size: 29px; }
+  .museum .say h1, .museum .first h2 { font-size: 46px; }
+  .say p { font-size: 16px; }
+  .try, .use { margin-top: 14px; }
+  .say.own { top: 64px; } .museum .own h2 { font-size: 20px; } .own p { display: none; }
+  .bar { bottom: 8px; }
+  .museum .card { top: 50px; bottom: 66px; translate: none; max-height: none; padding: 12px 18px 4px; }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum by Emir Ata Yalçın</title>
+<meta name="description" content="Objects made up by Emir Ata Yalçın. Turn them, use them, take them apart and see why every part is there.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.eaylcn.com/museum.html">
+<meta property="og:title" content="Museum by Emir Ata Yalçın">
+<meta property="og:description" content="Objects I made up. Turn them, use them, take them apart and see why every part is there.">
+<meta property="og:image" content="https://www.eaylcn.com/assets/museum/share.jpg">
+<meta property="og:image:alt" content="A staff with a cyclops eye, a bow that shoots cards and a scythe with a cage of souls, each drawn in its own style.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/museum.css">
+<script>{ let l = new URLSearchParams(location.search).get('lang'); try { l = l || localStorage.getItem('museum-lang'); } catch {} if (l === 'tr') document.documentElement.lang = 'tr'; }</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="museum">
+<header class="top">
+  <a href="index.html">Emir Ata Yalçın</a>
+  <nav aria-label="Main">
+    <a class="home" href="index.html"><span data-l="en">Home</span><span data-l="tr">Ana sayfa</span></a>
+    <a href="#machine"><span data-l="en">Machine</span><span data-l="tr">Makine</span></a>
+    <a href="#staff"><span data-l="en">Staff</span><span data-l="tr">Asa</span></a>
+    <a href="#bow"><span data-l="en">Bow</span><span data-l="tr">Yay</span></a>
+    <a href="#scythe"><span data-l="en">Scythe</span><span data-l="tr">Tırpan</span></a>
+    <a href="#styles"><span data-l="en">Styles</span><span data-l="tr">Tarzlar</span></a>
+    <button type="button" id="lang"><span data-l="en" lang="tr">Türkçe</span><span data-l="tr" lang="en">English</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="act" id="machine" data-room="machine">
+  <div class="room">
+    <div class="say first">
+      <h1><span data-l="en">Museum</span><span data-l="tr">Müze</span></h1>
+      <p><span data-l="en">Objects I made up. It all starts with this time machine.</span><span data-l="tr">Hayal ettiğim nesneler. Her şey bu zaman makinesiyle başlıyor.</span></p>
+      <button type="button" class="try"><span data-l="en">Try it</span><span data-l="tr">Kendin dene</span></button>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">A wizard built it to travel through time.</span><span data-l="tr">Bir büyücü onu zamanda yolculuk için yaptı.</span></h2>
+      <p><span data-l="en">But the gate only opens as wide as a palm.</span><span data-l="tr">Ama kapı yalnızca avuç içi kadar açılıyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">So only small parts get through.</span><span data-l="tr">İçinden yalnızca küçük parçalar geçiyor.</span></h2>
+      <p><span data-l="en">They come from the future, one at a time.</span><span data-l="tr">Gelecekten birer birer geliyorlar.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Below the dial it grew. Above it, it was built.</span><span data-l="tr">Kadranın altı büyüdü. Üstü yapıldı.</span></h2>
+      <p><span data-l="en">14 parts, and each one is there for a reason.</span><span data-l="tr">14 parça var, her biri bir nedenle orada.</span></p>
+    </div>
+    <div class="say own">
+      <h2><span data-l="en">The Time Machine</span><span data-l="tr">Zaman Makinesi</span></h2>
+      <p class="turnme"></p>
+    </div>
+    <img class="still" src="assets/museum/machine.webp" width="1600" height="900" loading="lazy" alt="">
+  </div>
+</section>
+
+<section class="act" id="staff" data-room="staff">
+  <div class="room">
+    <div class="say first">
+      <h2><span data-l="en">The Cyclops Staff</span><span data-l="tr">Tepegöz Asası</span></h2>
+      <p><span data-l="en">The wizard hunted a cyclops for this eye.</span><span data-l="tr">Büyücü bu göz için bir tepegöz avladı.</span></p>
+      <button type="button" class="try"><span data-l="en">Try it</span><span data-l="tr">Kendin dene</span></button>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">The eye has to obey.</span><span data-l="tr">Göz itaat etmek zorunda.</span></h2>
+      <p><span data-l="en">If it doesn’t, the spikes sink in and it bleeds.</span><span data-l="tr">Etmezse çiviler batıyor ve göz kanıyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">It burns. It enlarges. It shrinks.</span><span data-l="tr">Yakıyor. Büyütüyor. Küçültüyor.</span></h2>
+      <p><span data-l="en">And it hurts every time.</span><span data-l="tr">Ve her seferinde canı yanıyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Wood from here. Metal from the future.</span><span data-l="tr">Ahşabı buradan. Metali gelecekten.</span></h2>
+      <p><span data-l="en">19 parts. The ones from the future are never bigger than a palm.</span><span data-l="tr">19 parça. Gelecekten gelenler hiçbir zaman avuç içinden büyük değil.</span></p>
+    </div>
+    <div class="say own">
+      <h2><span data-l="en">The Cyclops Staff</span><span data-l="tr">Tepegöz Asası</span></h2>
+      <p class="turnme"></p>
+    </div>
+    <img class="still" src="assets/museum/staff.webp" width="1600" height="900" loading="lazy" alt="">
+  </div>
+</section>
+
+
+<section class="act" id="bow" data-room="bow">
+  <div class="room">
+    <div class="say first">
+      <h2><span data-l="en">The Gambler’s Bow</span><span data-l="tr">Kumarbazın Yayı</span></h2>
+      <p><span data-l="en">An order from an elf land. It shoots cards.</span><span data-l="tr">Bir elf diyarından gelen sipariş. Kart fırlatıyor.</span></p>
+      <button type="button" class="try"><span data-l="en">Try it</span><span data-l="tr">Kendin dene</span></button>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">You don’t pick the suit. The wheel does.</span><span data-l="tr">Seriyi sen seçmiyorsun. Çark seçiyor.</span></h2>
+      <p><span data-l="en">Spades cut. Hearts make things grow. Diamonds pay out. Clubs hit hard.</span><span data-l="tr">Maça kesiyor. Kupa büyütüyor. Karo para saçıyor. Sinek sert vuruyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Or you throw the whole deck.</span><span data-l="tr">Ya da bütün desteyi atıyorsun.</span></h2>
+      <p><span data-l="en">26 cards at once.</span><span data-l="tr">Aynı anda 26 kart.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">One card is alive.</span><span data-l="tr">Kartlardan biri canlı.</span></h2>
+      <p><span data-l="en">The collectible card stops in the air and unfolds into a dragon.</span><span data-l="tr">Koleksiyon kartı havada duruyor ve açılıp bir ejderhaya dönüşüyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">The stake holds it together.</span><span data-l="tr">Onu bahis bir arada tutuyor.</span></h2>
+      <p><span data-l="en">The bolts are gambling chips. Lose them and the bow falls apart.</span><span data-l="tr">Cıvataları kumar pulu. Onları kaybedersen yay dağılıyor.</span></p>
+    </div>
+    <div class="say own">
+      <h2><span data-l="en">The Gambler’s Bow</span><span data-l="tr">Kumarbazın Yayı</span></h2>
+      <p class="turnme"></p>
+    </div>
+    <img class="still" src="assets/museum/bow.webp" width="1600" height="900" loading="lazy" alt="">
+  </div>
+</section>
+
+<section class="act" id="scythe" data-room="scythe">
+  <div class="room">
+    <div class="say first">
+      <h2><span data-l="en">The Reaper’s Scythe</span><span data-l="tr">Grim Reaper’ın Tırpanı</span></h2>
+      <p><span data-l="en">Dead wood, bone, a machine and the souls that run it.</span><span data-l="tr">Ölü ahşap, kemik, bir makine ve onu çalıştıran ruhlar.</span></p>
+      <button type="button" class="try"><span data-l="en">Try it</span><span data-l="tr">Kendin dene</span></button>
+    </div>
+    <div class="say under">
+      <h2><span data-l="en">Every soul ends up in the cage.</span><span data-l="tr">Bütün ruhlar kafeste toplanıyor.</span></h2>
+      <p><span data-l="en">It hangs at the very bottom, and it is a rib cage.</span><span data-l="tr">En altta duruyor ve bir göğüs kafesi.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">It never stops turning.</span><span data-l="tr">Dönmeyi hiç bırakmıyor.</span></h2>
+      <p><span data-l="en">The platform in the middle spins it through 360 degrees. Nobody gets close.</span><span data-l="tr">Ortasındaki platform onu 360 derece döndürüyor. Kimse yaklaşamıyor.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Turn it over and the souls get to work.</span><span data-l="tr">Ters çevirince ruhlar işe koyuluyor.</span></h2>
+      <p><span data-l="en">They have to sharpen the blade that took them.</span><span data-l="tr">Onları alan bıçağı bilemek zorundalar.</span></p>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Whatever glows is a soul.</span><span data-l="tr">Parlayan her şey bir ruh.</span></h2>
+      <p><span data-l="en">18 parts. The wood is dead and the steel is cold. Only the souls give light.</span><span data-l="tr">18 parça. Ahşap ölü, çelik soğuk. Işık yalnızca ruhlardan geliyor.</span></p>
+    </div>
+    <div class="say own">
+      <h2><span data-l="en">The Reaper’s Scythe</span><span data-l="tr">Grim Reaper’ın Tırpanı</span></h2>
+      <p class="turnme"></p>
+    </div>
+    <img class="still" src="assets/museum/scythe.webp" width="1600" height="900" loading="lazy" alt="">
+  </div>
+</section>
+
+<section class="act" id="styles" data-room="styles">
+  <div class="room">
+    <div class="say">
+      <h2><span data-l="en">One object. Three styles.</span><span data-l="tr">Bir nesne. Üç tarz.</span></h2>
+      <p><span data-l="en">This one is Weird: loud flat colours and a line that trembles. Everything bounces.</span><span data-l="tr">Bu Tuhaf: bağıran düz renkler ve titreyen bir çizgi. Her şey yaylanıyor.</span></p>
+      <button type="button" class="use" data-use="0"><span data-l="en">Use it everywhere</span><span data-l="tr">Her yerde bunu kullan</span></button>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Ink</span><span data-l="tr">Mürekkep</span></h2>
+      <p><span data-l="en">Paper and a brush line that gets thicker on the dark side. Ten poses a second, like anime.</span><span data-l="tr">Kâğıt ve karanlık tarafta kalınlaşan bir fırça çizgisi. Animedeki gibi saniyede on poz.</span></p>
+      <button type="button" class="use" data-use="1"><span data-l="en">Use it everywhere</span><span data-l="tr">Her yerde bunu kullan</span></button>
+    </div>
+    <div class="say">
+      <h2><span data-l="en">Engraving</span><span data-l="tr">Oyma</span></h2>
+      <p><span data-l="en">Shadows are solid black and the light is carved out line by line. Everything moves as if it were heavy.</span><span data-l="tr">Gölgeler düz siyah, ışık çizgi çizgi oyuluyor. Her şey ağırmış gibi hareket ediyor.</span></p>
+      <button type="button" class="use" data-use="2"><span data-l="en">Use it everywhere</span><span data-l="tr">Her yerde bunu kullan</span></button>
+    </div>
+    <img class="still" src="assets/museum/staff.webp" width="1600" height="900" loading="lazy" alt="">
+  </div>
+</section>
+
+<section class="all">
+  <h2><span data-l="en">Every part has a reason.</span><span data-l="tr">Her parçanın bir nedeni var.</span></h2>
+  <p><span data-l="en">All of them, written out. Pick a name to see the part up close.</span><span data-l="tr">Hepsi burada yazılı. Parçayı yakından görmek için adını seç.</span></p>
+  <details><summary><span data-l="en">The Time Machine, 14 parts</span><span data-l="tr">Zaman Makinesi, 14 parça</span></summary><ul class="every" data-for="machine"></ul></details>
+  <details><summary><span data-l="en">The Cyclops Staff, 19 parts</span><span data-l="tr">Tepegöz Asası, 19 parça</span></summary><ul class="every" data-for="staff"></ul></details>
+  <details><summary><span data-l="en">The Gambler’s Bow, 17 parts</span><span data-l="tr">Kumarbazın Yayı, 17 parça</span></summary><ul class="every" data-for="bow"></ul></details>
+  <details><summary><span data-l="en">The Reaper’s Scythe, 18 parts</span><span data-l="tr">Grim Reaper’ın Tırpanı, 18 parça</span></summary><ul class="every" data-for="scythe"></ul></details>
+</section>
+</main>
+
+<footer id="contact">
+  <h2><span data-l="en">Contact</span><span data-l="tr">İletişim</span></h2>
+  <p><a href="mailto:eaylcn@gmail.com">eaylcn@gmail.com</a> <a href="https://linkedin.com/in/emir-ata-yalcin">LinkedIn</a> <a href="https://github.com/Eaylcn">GitHub</a> <a href="index.html#games"><span data-l="en">Games</span><span data-l="tr">Oyunlar</span></a></p>
+  <p class="credit"><span data-l="en">Every model here is built and drawn by code in your browser, with Three.js.</span><span data-l="tr">Buradaki her model tarayıcında kodla kuruluyor ve çiziliyor, Three.js ile.</span></p>
+</footer>
+<script type="module" src="museum/museum.js"></script>
+</body>
+</html>
