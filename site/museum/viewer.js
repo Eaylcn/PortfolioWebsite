@@ -13,8 +13,9 @@ export function openRoom(act, build, texts, story, style = 0) {
   const room = act.querySelector('.room'), says = [...room.querySelectorAll('.say')], canvas = node('canvas'); room.prepend(canvas); canvas.setAttribute('role', 'img');
   let S; try { S = createEngine(canvas, build); } catch (e) { canvas.remove(); act.classList.add('plainly'); const p = node('p', 'sorry', room); onLang(() => (p.textContent = say(UI.noGL))); return null; }
   const { D, piece } = S, F = piece.frame, own = story.at(-1).see === 'free', last = story.length - 1, start = piece.start || 0; D.turn = start;
+  const spots = own ? (texts.spots || []).map((name) => { const b = node('button', 'spot', room), i = node('span', '', b); b.type = 'button'; onLang(() => (i.textContent = say(texts.parts[name].name))); b.addEventListener('click', () => select(name)); return { name, b, x: 0, y: 0, fast: 99, there: false, missed: 0, shown: false }; }) : [], tag = node('div', 'tag', room); tag.setAttribute('aria-hidden', 'true');
   const card = node('aside', 'card', room), bar = node('div', 'bar', room); card.hidden = true; card.setAttribute('aria-live', 'polite');
-  let frozen = false, visible = false, awake = false, wantApart = 0, openNow = 0, wantZoom = 1, zoom = 1, wantTurn = start, wantTilt = 0.06, turn = start, tilt = 0.06, before = 0, first = true, free = false, p = 0, step = -1, since = 0, count = 0;
+  let taught = false, asking = 0, checked = 0, frozen = false, visible = false, awake = false, wantApart = 0, openNow = 0, wantZoom = 1, zoom = 1, wantTurn = start, wantTilt = 0.06, turn = start, tilt = 0.06, before = 0, first = true, free = false, p = 0, step = -1, since = 0, count = 0;
 
   // ---- framing. Buttons and the card count as covered space
   const K = { h: F.whole.h, x: F.whole.x, y: F.whole.y };
@@ -50,26 +51,41 @@ export function openRoom(act, build, texts, story, style = 0) {
   function apart(on = !wantApart) { wantApart = on ? 1 : 0; apartB.setAttribute('aria-pressed', !!on); apartB.textContent = say(on ? UI.together : UI.apart); }
   const names = Object.keys(texts.parts);
   function select(name) {
+    if (name) taught = true; over(null);
     D.selected = name && texts.parts[name] ? name : null; card.hidden = !D.selected; room.classList.toggle('reading', !!D.selected); if (!D.selected) return; const m = texts.parts[name]; card.replaceChildren(); wantZoom = 1;
     const x = node('button', 'shut', card); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', say(UI.close)); x.addEventListener('click', () => select(null));
     node('h3', '', card).textContent = say(m.name); node('p', '', card).textContent = say(m.what); for (const k of ['why', 'choice']) { node('h4', '', card).textContent = say(UI[k]); node('p', '', card).textContent = say(m[k]); }
     const n = node('button', 'plain', card); n.type = 'button'; n.textContent = say(UI.next); n.addEventListener('click', () => { if (!wantApart) apart(true); select(names[(names.indexOf(name) + 1) % names.length]); card.querySelector('.plain').focus({ preventScroll: true }); }); card.scrollTop = 0;
   }
+  function show(name, open = true) { scrollTo({ top: scrollY + act.getBoundingClientRect().top + last * room.clientHeight, behavior: 'instant' }); p = last; free = true; room.classList.add('free'); if (open) apart(true); select(name); }
   function release() { if (D.selected) select(null); if (wantApart) apart(false); wantZoom = 1; wantTilt = 0.06; wantTurn = start; }
+
+  // ---- what can be clicked: dots on a few parts until you have opened one, and the name of whatever is under the mouse
+  function over(name) { canvas.classList.toggle('over', !!name); tag.classList.toggle('on', !!name); if (name) tag.textContent = say(texts.parts[name].name); }
+  function dots(now, dt) {
+    const w = room.clientWidth, h = room.clientHeight, live = free && !taught && !wantApart && openNow < 0.02; if (!spots.length) return;
+    if (live && now - checked > 110) { checked = now; const q = spots[asking++ % spots.length], seen = q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1 && S.partAt(q.x, q.y) === q.name; q.missed = seen ? 0 : q.missed + 1; q.there = seen || (q.there && q.missed < 2); } // behind something else: no dot
+    for (const q of spots) { // a dot on something that rushes past only gets in the way, so it waits until the part slows down
+      if (live) { const [x, y] = S.onScreen(q.name), v = Math.hypot((x - q.x) * w, (y - q.y) * h) / Math.max(dt, 0.008); q.fast = near(q.fast, v, 6, dt); q.x = x; q.y = y; q.b.style.translate = `${(x * w).toFixed(1)}px ${(y * h).toFixed(1)}px`; q.b.classList.toggle('left', x * w > w - 170); }
+      const show = live && q.there && q.fast < 90; if (show !== q.shown) { q.shown = show; q.b.classList.toggle('on', show); }
+    }
+    const up = spots.filter((q) => q.shown), turnOf = up[Math.floor(now / 2200) % up.length]; for (const q of spots) q.b.classList.toggle('named', q === turnOf && !calm);
+  }
 
   // ---- hands
   const fingers = new Map(); let gap = 0, moved = 0, downX = 0, downY = 0, look = 0, mouse = null;
   // a finger is wider than a wire: if there is nothing right under it, look around it
   const touched = (e) => { const r = canvas.getBoundingClientRect(), [x, y] = at(e); for (const d of e.pointerType === 'mouse' ? [0, 5] : [0, 7, 15]) for (let k = 0; k < (d ? 8 : 1); k++) { const u = x + (Math.cos((k * Math.PI) / 4) * d) / r.width, v = y + (Math.sin((k * Math.PI) / 4) * d) / r.height, name = u > 0 && u < 1 && v > 0 && v < 1 && S.partAt(u, v); if (name) return name; } return null; };
   const at = (e) => { const r = canvas.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  canvas.addEventListener('pointerdown', (e) => { if (e.button || !free) return; canvas.setPointerCapture(e.pointerId); if (!fingers.size) { moved = 0; downX = e.clientX; downY = e.clientY; } else moved = 99; fingers.set(e.pointerId, [e.clientX, e.clientY]); canvas.classList.add('held'); gap = 0; });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button || !free) return; canvas.setPointerCapture(e.pointerId); if (!fingers.size) { moved = 0; downX = e.clientX; downY = e.clientY; } else moved = 99; fingers.set(e.pointerId, [e.clientX, e.clientY]); canvas.classList.add('held'); gap = 0; over(null); });
   canvas.addEventListener('pointermove', (e) => {
-    const o = fingers.get(e.pointerId); if (!o) { if (e.pointerType === 'mouse') mouse = at(e); return; } const dx = e.clientX - o[0], dy = e.clientY - o[1]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const o = fingers.get(e.pointerId); if (!o) { if (e.pointerType === 'mouse') { mouse = at(e); tag.style.translate = `${mouse[0] * room.clientWidth}px ${mouse[1] * room.clientHeight}px`; tag.classList.toggle('left', mouse[0] > 0.7); } return; } const dx = e.clientX - o[0], dy = e.clientY - o[1]; fingers.set(e.pointerId, [e.clientX, e.clientY]);
     if (fingers.size > 1) { const [a, b] = [...fingers.values()], m = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) wantZoom = Math.min(3.4, Math.max(0.7, wantZoom * (m / gap))); gap = m; return; }
     moved = Math.max(moved, Math.hypot(e.clientX - downX, e.clientY - downY)); if (moved < 6) return; const k = 3 / Math.min(room.clientWidth, room.clientHeight); wantTurn += dx * k; if (e.pointerType === 'mouse') wantTilt = Math.min(1.1, Math.max(-0.9, wantTilt + dy * k));
   });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, (e) => { if (!fingers.delete(e.pointerId)) return; gap = 0; if (fingers.size) return; canvas.classList.remove('held'); if (n === 'pointerup' && moved < 6) select(touched(e)); });
-  canvas.addEventListener('pointerleave', () => { mouse = null; canvas.classList.remove('over'); });
+  canvas.addEventListener('pointerleave', () => { mouse = null; over(null); });
+  canvas.addEventListener('click', (e) => { if (free || !own || !visible) return; const name = touched(e); if (name) { turn = D.turn; tilt = D.tilt; show(name, false); } }); // clicked while the story is still being told: go straight to that part
   canvas.addEventListener('wheel', (e) => { if (!e.ctrlKey || !free) return; e.preventDefault(); wantZoom = Math.min(3.4, Math.max(0.7, wantZoom * Math.exp(-e.deltaY * 0.01))); }, { passive: false });
   room.addEventListener('keydown', (e) => { if (e.key === 'Escape' && D.selected) select(null); });
   act.querySelector('.try')?.addEventListener('click', () => scrollTo({ top: scrollY + act.getBoundingClientRect().top + last * room.clientHeight, behavior: calm ? 'auto' : 'smooth' }));
@@ -92,7 +108,7 @@ export function openRoom(act, build, texts, story, style = 0) {
     if (!own) { D.style = story[i].look; D.next = story[i + 1].look; D.wipe = S.can(D.next) ? k : 0; room.dataset.look = STYLES[k > 0.5 ? D.next : D.style].id; } else if (slide < 1) { slide = Math.min(1, slide + dt / 0.75); D.wipe = smooth(0, 1, slide); if (slide === 1) { D.style = D.next; D.wipe = 0; } } else D.wipe = 0;
     if (own && slide === 1 && asked !== D.style && S.can(asked)) setStyle(asked);
     piece.act(D, dt, D.apart < 0.02, calm); if (piece.can) modeB.forEach((b, i) => { const off = !piece.can(i); if (b.disabled !== off) b.disabled = off; }); if (S.can(D.style)) { S.draw(); room.classList.add('live'); }
-    if (free && mouse && !fingers.size && now - look > 90) { look = now; canvas.classList.toggle('over', !!S.partAt(...mouse)); }
+    dots(now, dt); if (own && mouse && !fingers.size && now - look > 90) { look = now; over(free || still ? S.partAt(...mouse) : null); }
   }
   // far away it gives its memory back
   new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible === was) return; awake = visible; if (visible) { fit(); before = 0; requestAnimationFrame(tick); } else S.resize(4, 4); }, { rootMargin: '120px' }).observe(room);
@@ -100,7 +116,7 @@ export function openRoom(act, build, texts, story, style = 0) {
 
   return {
     setStyle, can: S.can, piece, place: S.placeOf, select, apart, go, names, room, act, last, state: () => ({ ...D, middle: D.middle.toArray() }), isFree: () => free,
-    show(name) { scrollTo({ top: scrollY + act.getBoundingClientRect().top + last * room.clientHeight, behavior: 'instant' }); p = last; free = true; room.classList.add('free'); apart(true); select(name); },
+    show, onScreen: S.onScreen, partAt: S.partAt,
     // for the picture tool: freezes one moment, draws it twice as large and scales it down
     shoot({ w = 1600, h = 1000, times = 2, middle = [F.whole.x, F.whole.y, 0], type = 'image/png', quality = 0.86, ...set }) {
       frozen = true; Object.assign(D, { time: 1.3, apart: 0, turn: 0, tilt: 0.06, height: F.whole.h, selected: null, wipe: 0 }, set); D.middle.set(...middle); S.resize(w * times, h * times); S.draw();

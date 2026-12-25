@@ -12,6 +12,7 @@ export const STYLE_NAMES = { weird: ['Weird', 'Tuhaf'], ink: ['Ink', 'Mürekkep'
 
 export const STAFF = {
   label: ['A staff made from a cyclops eye, in 3D', 'Tepegözün gözünden yapılmış 3D asa'], modes: { group: 'power', keep: true, names: [['Burn', 'Yak'], ['Enlarge', 'Büyüt'], ['Shrink', 'Küçült']] }, fire: ['Fire', 'Ateş et'],
+  spots: ['eye', 'weave', 'grip', 'foot'], // the parts that get a dot, until you open one
   parts: {
     eye: { name: ['Cyclops eye', 'Tepegözün gözü'], what: ['An eye cut from a hunted cyclops. It is still alive.', 'Avlanan bir tepegözden sökülmüş göz. Hâlâ canlı.'], why: ['The power to burn, enlarge and shrink lives in this eye. The wizard hunted the cyclops for it.', 'Yakma, büyütme ve küçültme gücü bu gözde. Büyücü tepegözü bunun için avladı.'], choice: ['The pupil announces the power: wide open to enlarge, a pinprick to shrink.', 'Göz bebeği gücü önceden haber veriyor: büyütürken sonuna kadar açık, küçültürken iğne ucu kadar.'] },
     spikes: { name: ['Spikes', 'Çiviler'], what: ['Six spikes driven into the eye.', 'Göze batan altı çivi.'], why: ['If the eye disobeys, they sink in and it bleeds. They also sink in with every shot.', 'Göz itaat etmezse batıyorlar ve göz kanıyor. Her ateşte de batıyorlar.'], choice: ['The torture has to read at first glance, so the spikes sit right around the beam and their tips are always bloody.', 'İşkence ilk bakışta anlaşılmalı. Bu yüzden çiviler ışının hemen çevresinde ve uçları hep kanlı.'] },
@@ -37,6 +38,7 @@ export const STAFF = {
 
 export const MACHINE = {
   label: ['The wizard’s time machine, in 3D', 'Büyücünün 3D zaman makinesi'], modes: { group: 'trip', keep: false, names: [['Bring a part', 'Parça getir'], ['Send it back', 'Geri gönder']] },
+  spots: ['gate', 'drive', 'weight', 'stump'], // the parts that get a dot, until you open one
   parts: {
     gate: { name: ['Time gate', 'Zaman kapısı'], what: ['The opening between two ages. It is about as wide as a palm.', 'İki çağ arasındaki açıklık. Aşağı yukarı bir avuç genişliğinde.'], why: ['The wizard built it to travel through time but is too big to fit. Only small parts go through.', 'Büyücü onu zamanda yolculuk için yaptı ama kendisi sığmıyor. İçinden yalnızca küçük parçalar geçiyor.'], choice: ['It sits in the middle of the rings and nothing holds it, so the eye goes there first.', 'Halkaların tam ortasında ve onu hiçbir şey tutmuyor, böylece göz önce oraya gidiyor.'] },
     outerRing: { name: ['Outer ring', 'Dış halka'], what: ['The largest ring, with twelve studs for the months.', 'En büyük halka. Üstünde aylar için on iki çıkıntı var.'], why: ['It carries the other two rings and turns between the branches.', 'Öteki iki halkayı taşıyor ve dalların arasında dönüyor.'], choice: ['At rest the three rings face different ways. When they line up, the gate opens. You can read that without a word.', 'Makine dururken üç halka farklı yönlere bakıyor. Hizalandıklarında kapı açılıyor. Bunu tek kelime okumadan anlıyorsun.'] },
@@ -58,6 +60,7 @@ export const MACHINE = {
 const ORDER = ['The gambler ordered a bow that fits a gambler’s hands.', 'Kumarbaz, kumarbaz eline yakışan bir yay sipariş etti.'];
 export const BOW = {
   label: ['A bow that shoots cards, in 3D', 'Kart fırlatan 3D yay'], modes: { group: 'shot', keep: false, names: [['One card', 'Tek kart'], ['Whole deck', 'Bütün deste'], ['Collectible card', 'Koleksiyon kartı']] },
+  spots: ['upperTip', 'rare', 'card', 'wheel', 'dice'], // the parts that get a dot, until you open one
   parts: {
     card: { name: ['Playing card', 'İskambil kartı'], what: ['The arrow. Every suit does something else.', 'Yayın oku bu. Her serinin etkisi farklı.'], why: ['A spade cuts, a heart makes things grow, a diamond pays out and a club hits hard.', 'Maça kesiyor, kupa büyütüyor, karo para saçıyor, sinek sert vuruyor.'], choice: ['The card faces you while it flies, so you can read the suit before it hits.', 'Kart uçarken yüzü sana dönük, böylece çarpmadan önce serisini okuyabiliyorsun.'] },
     wheel: { name: ['Suit wheel', 'Seri çarkı'], what: ['A small roulette wheel with the four suits.', 'Üstünde dört seri olan küçük bir rulet çarkı.'], why: ['It spins while the string is pulled and decides which suit goes next.', 'Kiriş çekilirken dönüyor ve sıradaki seriyi seçiyor.'], choice: ['You don’t choose the suit. A gambler’s weapon should be a gamble every time.', 'Seriyi sen seçmiyorsun. Kumarbazın silahı her seferinde kumar olmalı.'] },
@@ -81,6 +84,7 @@ export const BOW = {
 
 export const SCYTHE = {
   label: ['The Reaper’s scythe with a cage full of souls, in 3D', 'Grim Reaper’ın ruh kafesli 3D tırpanı'], modes: { group: 'order', keep: true, names: [['Spin', 'Döndür'], ['Turn over', 'Ters çevir'], ['Stop', 'Durdur']] },
+  spots: ['skull', 'upperShaft', 'core', 'cage'], // the parts that get a dot, until you open one
   parts: {
     blade: { name: ['Blade', 'Bıçak'], what: ['A long steel blade with a wavy line where the sharp side begins.', 'Uzun çelik bıçak. Keskin tarafın başladığı yerde dalgalı bir çizgi var.'], why: ['This is what reaps the souls. Everything else on the scythe exists to keep it moving and sharp.', 'Ruhları biçen o. Tırpandaki geri kalan her şey onu döndürmek ve keskin tutmak için var.'], choice: ['It is wider than a real scythe blade, because the outline has to say Grim Reaper even when it is tiny.', 'Gerçek bir tırpanınkinden daha geniş, çünkü dış hattı küçücükken bile Grim Reaper demeli.'] },
     edge: { name: ['Soul edge', 'Ruh ağzı'], what: ['A thin line of light along the cutting side.', 'Kesen taraf boyunca uzanan ince bir ışık çizgisi.'], why: ['Steel cuts the body. Only light can cut a soul loose.', 'Çelik bedeni kesiyor. Ruhu bedenden ancak ışık ayırabiliyor.'], choice: ['A normal highlight would only say shiny. A line that glows by itself says sharp.', 'Sıradan bir parlama yalnızca parlak derdi. Kendi ışığı olan çizgi keskin diyor.'] },

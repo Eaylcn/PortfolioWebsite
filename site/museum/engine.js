@@ -104,5 +104,6 @@ export function createEngine(canvas, build) {
   function partAt(x, y) { renderer.readRenderTargetPixels(info, Math.floor(x * W), Math.floor((1 - y) * H), 1, 1, pixel, undefined, 1); const name = piece.owner[Math.round(THREE.DataUtils.fromHalfFloat(pixel[1]))]; return name && !piece.silent.includes(name) ? name : null; }
   function seen(n) { const all = new Uint16Array(W * H * 4), out = []; renderer.readRenderTargetPixels(info, 0, 0, W, H, all, undefined, 1); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = (i + 0.5) / n, y = (j + 0.5) / n, k = (Math.floor((1 - y) * H) * W + Math.floor(x * W)) * 4, name = piece.owner[Math.round(THREE.DataUtils.fromHalfFloat(all[k + 1]))]; if (name && !piece.silent.includes(name)) out.push([name, x, y]); } return out; }
   function placeOf(name) { const q = piece.parts[name]; return { centre: piece.root.localToWorld(q.centre.clone().addScaledVector(q.away, q.e)), size: q.size }; }
-  return { D, piece, draw, resize, partAt, placeOf, seen, warm, can };
+  const spot = new THREE.Vector3(); function onScreen(name) { const q = piece.parts[name]; q.g.localToWorld(spot.copy(q.centre).sub(q.home)).project(camera); return [spot.x * 0.5 + 0.5, 0.5 - spot.y * 0.5]; } // where the middle of a part is right now, 0 to 1
+  return { D, piece, draw, resize, partAt, placeOf, onScreen, seen, warm, can };
 }
