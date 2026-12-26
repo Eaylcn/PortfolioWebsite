@@ -4,7 +4,7 @@
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) for (const card of document.querySelectorAll('.film')) {
   const film = card.querySelector('video'), poster = film.poster; let broken = false;
   const settle = () => card.classList.remove('rolling');
-  const giveUp = () => { broken = true; film.poster = poster; film.removeAttribute('src'); film.load(); settle(); };
+  const giveUp = () => { broken = true; film.poster = poster; film.removeAttribute('src'); film.replaceChildren(); film.load(); settle(); };
   // leaving the screen while a clip is still starting is not a failure
   const roll = () => { if (broken || !film.paused) return; card.classList.add('rolling'); film.play().catch((e) => e.name !== 'AbortError' && giveUp()); };
   card.classList.add('rolling');
